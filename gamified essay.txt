@@ -1,0 +1,2040 @@
+🌟🏅🚀 一次性成功大全
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>作文冒险岛 · 正式版</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', '微软雅黑', Arial, sans-serif;
+  background: linear-gradient(145deg, #1a2f3f 0%, #2a4a5a 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 10px;
+  color: #2c3e50;
+}
+.container {
+  max-width: 1600px;
+  margin: auto;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(5px);
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  padding: 20px;
+}
+.user-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5e9d8;
+  padding: 15px 20px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  border: 2px solid #c4a484;
+  gap: 10px;
+}
+.avatar-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.avatar {
+  font-size: 40px;
+  cursor: pointer;
+  background: #fff0d4;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2px solid #b5835a;
+  transition: transform 0.2s;
+}
+.avatar:hover { transform: scale(1.1); }
+.username-input {
+  padding: 8px 15px;
+  border-radius: 30px;
+  border: 1px solid #b5835a;
+  font-size: 16px;
+  min-width: 120px;
+}
+.class-code {
+  background: #fff3c9;
+  padding: 8px 15px;
+  border-radius: 30px;
+  border: 1px solid #e0a800;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.class-code input {
+  width: 80px;
+  padding: 5px;
+  border-radius: 20px;
+  border: 1px solid #b5835a;
+}
+.game-map {
+  background: #3b5e3b;
+  border-radius: 30px;
+  padding: 15px 10px;
+  margin-bottom: 20px;
+  border: 5px solid #8b5a2b;
+  box-shadow: inset 0 0 20px #2e4c2e;
+  height: auto;
+  min-height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  overflow-x: auto;
+  gap: 10px;
+}
+.map-node {
+  min-width: 80px;
+  width: 100px;
+  height: 100px;
+  background: #b89b7b;
+  border-radius: 50% 50% 20% 20%;
+  border: 4px solid #6b4f32;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+  cursor: pointer;
+  transition: transform 0.2s;
+  position: relative;
+  flex-shrink: 0;
+}
+.map-node .pet-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+.map-node .level-req {
+  font-size: 12px;
+  background: rgba(0,0,0,0.5);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.map-node .reward-hint {
+  position: absolute;
+  bottom: -30px;
+  background: #ffaa00;  /* 更亮的背景 */
+  color: #000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  border: 1px solid #fff;
+}
+.map-node:hover .reward-hint {
+  opacity: 1;
+}
+.main-panel {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.left-panel {
+  flex: 2;
+  min-width: 300px;
+}
+.right-panel {
+  flex: 1;
+  min-width: 280px;
+}
+.card {
+  background: #fef7e9;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border: 1px solid #e0c9a5;
+}
+h2 {
+  margin-top: 0;
+  color: #3a2c1b;
+  border-bottom: 2px dashed #c4a484;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+h3 {
+  margin: 0 0 10px 0;
+  color: #5a3e2b;
+  font-size: 1.2rem;
+}
+textarea, input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #c4a484;
+  font-size: 16px;
+  margin: 5px 0;
+}
+button {
+  background: #5f8b4b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+  transition: 0.2s;
+  border: 1px solid #3f6b2b;
+}
+button:hover { background: #4a7336; }
+button.warning { background: #c95f5f; border-color: #a13d3d; }
+button.warning:hover { background: #b54c4c; }
+button:disabled {
+  background: #cccccc;
+  border-color: #999999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.word-chip {
+  display: inline-block;
+  background: #e2edff;
+  padding: 6px 14px;
+  margin: 5px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid #7a9bcb;
+  font-size: 14px;
+  transition: 0.1s;
+}
+.word-chip:hover { background: #c9dbf5; }
+.story-chip {
+  background: #d4edda;
+  border-color: #2e7d32;
+}
+.category-tab {
+  display: inline-block;
+  padding: 6px 14px;
+  margin: 5px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid #b5835a;
+  background: #f0e0c0;
+  transition: all 0.2s;
+}
+.category-tab.main {
+  background: #b5835a;
+  color: white;
+  border-color: #8b5a2b;
+}
+.category-tab.sub {
+  background: #f0e0c0;
+  color: #3a2c1b;
+  border-color: #c4a484;
+}
+.category-tab.active {
+  background: #b5835a;
+  color: white;
+  border-color: #8b5a2b;
+}
+.progress-bar {
+  background: #ddd;
+  height: 12px;
+  border-radius: 20px;
+  margin: 8px 0;
+}
+.progress-fill {
+  background: #4caf50;
+  height: 12px;
+  border-radius: 20px;
+  width: 0%;
+}
+.pet-evolution {
+  font-size: 60px;
+  text-align: center;
+}
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.essay-item {
+  background: #fff2d7;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-left: 8px solid #8fbc8f;
+  cursor: pointer;
+  transition: 0.2s;
+  word-break: break-word;
+}
+.essay-item:hover {
+  background: #ffe9c4;
+}
+.comment-box {
+  background: #fff9e6;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.rank-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rank-item.me { background: #fff0b5; font-weight: bold; }
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90%;
+  border-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 10px; right: 20px;
+  font-size: 40px;
+  cursor: pointer;
+  color: #666;
+}
+.close:hover { color: #000; }
+.book-page {
+  background: #fdf8e4;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  page-break-after: always;
+  position: relative;
+}
+.book-cover {
+  background: linear-gradient(145deg, #2d5a4b, #1e3a2f);
+  color: #ffd966;
+  text-align: center;
+  padding: 40px 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.book-cover h1 { font-size: 36px; margin-bottom: 20px; }
+.book-cover h3 { font-size: 24px; color: #f0e68c; }
+.book-cover p { font-size: 18px; margin-top: 30px; color: #fff; }
+.book-page .essay-date {
+  text-align: right;
+  color: #7a5a3a;
+  font-style: italic;
+  margin-bottom: 15px;
+  border-bottom: 1px dashed #c4a484;
+  padding-bottom: 5px;
+  font-size: 14px;
+}
+.book-page h3 {
+  color: #2d5a4b;
+  border-left: 5px solid #8fbc8f;
+  padding-left: 15px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+.book-page .original, .book-page .optimized {
+  background: #fffaf0;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  border: 1px solid #e0c9a5;
+}
+.page-number {
+  text-align: center;
+  color: #aaa;
+  margin-top: 30px;
+  font-size: 14px;
+  border-top: 1px dashed #e0c9a5;
+  padding-top: 10px;
+}
+.print-btn {
+  background: #4c6b8a;
+}
+.coin-icon { font-size: 20px; margin-right: 5px; }
+.treasure-box {
+  background: #fff3e0;
+  border: 2px dashed #ffb74d;
+  padding: 20px;
+  border-radius: 20px;
+}
+.treasure-item {
+  display: inline-block;
+  background: #ffe0b2;
+  padding: 6px 12px;
+  margin: 5px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid #ff9800;
+}
+.surprise-pop {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: gold;
+  padding: 20px 40px;
+  border-radius: 50px;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 0 30px gold;
+  z-index: 3000;
+  animation: pop 1s ease-out;
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+.coin-tip {
+  background: #f0e68c;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.fanwen-library {
+  background: #f9f3e7;
+  border: 2px solid #c4a484;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.fanwen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px;
+}
+.fanwen-tab {
+  background: #e2d5c0;
+  padding: 8px 12px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid #b5835a;
+  font-weight: bold;
+  white-space: normal;
+  word-break: keep-all;
+  font-size: 14px;
+}
+.fanwen-tab.active {
+  background: #b5835a;
+  color: white;
+}
+.fanwen-content {
+  background: #fffaf0;
+  padding: 15px;
+  border-radius: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.fanwen-simple, .fanwen-detailed {
+  background: #fff5e6;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.publish-settings {
+  background: #f0f0e0;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.publish-settings input, .publish-settings textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.message-board {
+  background: #f9f3e7;
+  border: 2px solid #c4a484;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.message-tabs {
+  display: flex;
+  gap: 10px;
+}
+.message-tab {
+  background: #e2d5c0;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid #b5835a;
+  font-weight: bold;
+}
+.message-tab.active {
+  background: #b5835a;
+  color: white;
+}
+.message-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding: 5px;
+}
+.message-item {
+  background: #fffaf0;
+  border-left: 5px solid #8fbc8f;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  position: relative;
+}
+.message-item.warning {
+  border-left-color: #c95f5f;
+  background: #fff0f0;
+}
+.message-item.admin {
+  border-left-color: #ffaa00;
+  background: #fff3e0;
+}
+.message-user {
+  font-weight: bold;
+  color: #2d5a4b;
+  margin-right: 10px;
+}
+.message-time {
+  font-size: 12px;
+  color: #888;
+}
+.message-content {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.message-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+.message-actions button {
+  padding: 3px 8px;
+  font-size: 12px;
+  margin: 0;
+}
+.admin-badge {
+  background: #ffaa00;
+  color: #333;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+.warning-badge {
+  background: #c95f5f;
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+.announcement-box {
+  background: #fff3cd;
+  border: 2px solid #ffaa00;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+.announcement-title {
+  font-weight: bold;
+  color: #856404;
+  margin-bottom: 5px;
+}
+.announcement-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.admin-input {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #f0f0e0;
+  border-radius: 12px;
+}
+.admin-input input, .admin-input textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.admin-panel {
+  display: none;
+  background: #f0e0c0;
+  padding: 10px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.my-essays-panel {
+  background: #f0f4e8;
+  border: 2px solid #8fbc8f;
+  border-radius: 20px;
+  padding: 15px;
+  margin-top: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.my-essay-item {
+  background: white;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border-left: 4px solid #5f8b4b;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.my-essay-item:hover {
+  background: #f0f9f0;
+}
+.my-essay-title {
+  font-weight: bold;
+  color: #2d5a4b;
+}
+.my-essay-date {
+  font-size: 12px;
+  color: #888;
+}
+.my-essay-actions {
+  display: flex;
+  gap: 5px;
+}
+.my-essay-actions button {
+  padding: 3px 8px;
+  font-size: 12px;
+  margin: 0;
+}
+/* 打印样式修正：只显示书本内容 */
+@media print {
+  body * { visibility: hidden; }
+  .modal, .modal * { visibility: visible; }
+  .modal { position: absolute; left: 0; top: 0; width: 100%; height: auto; background: white; overflow: visible; }
+  .modal-content { box-shadow: none; border: none; max-width: 100%; }
+  .close, .print-btn, .message-board, .user-bar, .game-map, .main-panel, .fanwen-library { display: none; }
+}
+@media (max-width: 600px) {
+  .container { padding: 10px; }
+  h2 { font-size: 1.2rem; }
+  .user-bar { flex-direction: column; align-items: stretch; }
+  .avatar-selector { justify-content: center; }
+  .class-code { justify-content: center; }
+  .game-map { padding: 10px 5px; }
+  .map-node { width: 80px; height: 80px; }
+  .map-node .pet-icon { font-size: 30px; }
+  .left-panel, .right-panel { min-width: 100%; }
+  .rank-item { font-size: 14px; }
+  .essay-item { padding: 12px; }
+  .fanwen-tab { padding: 6px 10px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 用户栏 & 班级码 -->
+  <div class="user-bar">
+    <div class="avatar-selector">
+      <span class="avatar" id="avatarDisplay" onclick="changeAvatar()">🐶</span>
+      <input type="text" id="username" class="username-input" placeholder="你的名字" value="小勇士">
+      <button onclick="setUsername()">确认</button>
+    </div>
+    <div class="class-code">
+      班级码: <input type="text" id="classCode" value="class101" style="width:100px;"> <button onclick="loadClass()">加入</button>
+    </div>
+    <div style="font-size:20px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+      <span class="coin-icon">🪙</span> <span id="coinDisplay">0</span>
+      <span class="coin-tip" style="margin-left: 10px;" id="coinGiftHint">攒够100可兑换神秘礼物</span>
+    </div>
+  </div>
+
+  <!-- 游戏化地图 -->
+  <div class="game-map" id="gameMap"></div>
+
+  <!-- 主面板 -->
+  <div class="main-panel">
+    <!-- 左侧：写作核心区 -->
+    <div class="left-panel">
+      <div class="card">
+        <h2>📝 今日写作</h2>
+        <div class="flex-row">
+          <button onclick="setMode('prompt')">命题作文</button>
+          <button onclick="setMode('free')">自由写作</button>
+          <button onclick="setMode('upload')">上传作文</button>
+        </div>
+        <div id="taskDisplay" class="card" style="background:#e6f2ff;">加载题目...</div>
+        <div id="topicSelector" style="display:none; margin-top:10px;"></div>
+        <div id="uploadArea" style="display:none;">
+          <input type="file" id="fileInput" accept=".txt" onchange="loadFile()">
+        </div>
+        <textarea id="essayInput" placeholder="把你的作文写在这里..." rows="8" oninput="onEssayInput()"></textarea>
+        <div class="flex-row">
+          <button onclick="voiceInput()">🎤 语音输入</button>
+          <button onclick="analyzeEssay()">⚡ 分析+经验</button>
+        </div>
+        <div class="flex-row">
+          <span>AI续写风格:</span>
+          <select id="aiStyle">
+            <option value="narrative">叙事</option>
+            <option value="philosophy">哲理</option>
+            <option value="childish">童趣</option>
+            <option value="lyric">抒情</option>
+            <option value="descriptive">描写</option>
+          </select>
+          <button onclick="aiSuggest()">✨ 续写</button>
+          <button onclick="refreshContinuations()" style="background:#ff9800;">🔄 换一批</button>
+        </div>
+        <div id="aiSuggestions" class="card" style="display:none; background:#d9f0d9;"></div>
+        <div id="analysisResult" class="card"></div>
+        <!-- 优化版区域已锁定，显示升级提示 -->
+        <div id="optimizedEssay" class="card" style="background:#f0e0c0; text-align:center; color:#5a3e2b;">
+          ⚙️ 智能优化功能升级中，敬请期待... ✨
+        </div>
+        <button onclick="saveEssayWithCorrection()" id="saveBtn" style="background:#8B4513;">💾 保存作文 (原稿)</button>
+      </div>
+
+      <!-- 分类词句百宝箱 -->
+      <div class="card treasure-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h3>📚 分类词句百宝箱</h3>
+          <button onclick="refreshTreasure()" style="background:#ff9800; padding: 6px 12px; font-size: 14px;" id="refreshBtn">🔄 换一批</button>
+        </div>
+        <div class="flex-row" style="margin-bottom:10px;">
+          <span class="category-tab main active" onclick="switchCategory('idiom')" id="tabIdiom">成语</span>
+          <span class="category-tab main" onclick="switchCategory('metaphor')" id="tabMetaphor">比喻句</span>
+          <span class="category-tab main" onclick="switchCategory('opening')" id="tabOpening">开头模板</span>
+          <span class="category-tab main" onclick="switchCategory('ending')" id="tabEnding">结尾模板</span>
+        </div>
+        <!-- 成语分类子菜单 -->
+        <div id="idiomCategory" class="category-section">
+          <div class="flex-row" style="margin-bottom:10px;">
+            <span class="category-tab sub" onclick="filterIdiom('person')" id="subPerson">人物性格</span>
+            <span class="category-tab sub" onclick="filterIdiom('scene')" id="subScene">景物环境</span>
+            <span class="category-tab sub" onclick="filterIdiom('action')" id="subAction">做事风格</span>
+            <span class="category-tab sub" onclick="filterIdiom('emotion')" id="subEmotion">情绪心情</span>
+            <span class="category-tab sub" onclick="filterIdiom('study')" id="subStudy">学习成长</span>
+            <span class="category-tab sub" onclick="filterIdiom('other')" id="subOther">其他</span>
+          </div>
+          <div id="idiomContainer" class="flex-row"></div>
+        </div>
+        <!-- 比喻句分类子菜单 -->
+        <div id="metaphorCategory" style="display:none;" class="category-section">
+          <div class="flex-row" style="margin-bottom:10px;">
+            <span class="category-tab sub" onclick="filterMetaphor('person')" id="subMPerson">人物</span>
+            <span class="category-tab sub" onclick="filterMetaphor('scene')" id="subMScene">景物</span>
+            <span class="category-tab sub" onclick="filterMetaphor('emotion')" id="subMEmotion">情感</span>
+            <span class="category-tab sub" onclick="filterMetaphor('abstract')" id="subMAbstract">抽象事物</span>
+            <span class="category-tab sub" onclick="filterMetaphor('other')" id="subMOther">其他</span>
+          </div>
+          <div id="metaphorContainer" class="flex-row"></div>
+        </div>
+        <!-- 开头模板分类子菜单 -->
+        <div id="openingCategory" style="display:none;" class="category-section">
+          <div class="flex-row" style="margin-bottom:10px;">
+            <span class="category-tab sub" onclick="filterOpening('person')" id="subOPerson">写人</span>
+            <span class="category-tab sub" onclick="filterOpening('event')" id="subOEvent">记事</span>
+            <span class="category-tab sub" onclick="filterOpening('scene')" id="subOScene">写景</span>
+            <span class="category-tab sub" onclick="filterOpening('lyric')" id="subOLyric">抒情</span>
+            <span class="category-tab sub" onclick="filterOpening('argument')" id="subOArgument">议论</span>
+            <span class="category-tab sub" onclick="filterOpening('other')" id="subOOther">其他</span>
+          </div>
+          <div id="openingContainer" class="flex-row"></div>
+        </div>
+        <!-- 结尾模板分类子菜单 -->
+        <div id="endingCategory" style="display:none;" class="category-section">
+          <div class="flex-row" style="margin-bottom:10px;">
+            <span class="category-tab sub" onclick="filterEnding('summary')" id="subESummary">总结道理</span>
+            <span class="category-tab sub" onclick="filterEnding('emotion')" id="subEEmotion">抒发情感</span>
+            <span class="category-tab sub" onclick="filterEnding('future')" id="subEFuture">展望未来</span>
+            <span class="category-tab sub" onclick="filterEnding('echo')" id="subEEcho">呼应开头</span>
+            <span class="category-tab sub" onclick="filterEnding('other')" id="subEOther">其他</span>
+          </div>
+          <div id="endingContainer" class="flex-row"></div>
+        </div>
+        <p class="coin-tip">✨ 所有词句直接可用！写作越多升级越快</p>
+      </div>
+    </div>
+
+    <!-- 右侧：社交与成长 -->
+    <div class="right-panel">
+      <div class="card">
+        <h2>🏆 班级排行榜 (点击名字看作文)</h2>
+        <div id="rankList"></div>
+      </div>
+      <div class="card">
+        <h2>📚 班级作文墙 (点击卡片阅读全文)</h2>
+        <div id="essayWall"></div>
+      </div>
+      
+      <!-- 我的作文库 -->
+      <div class="card">
+        <h2>📁 我的作文库</h2>
+        <div id="myEssaysList" class="my-essays-panel">
+          <p style="color:#888; text-align:center;">加载中...</p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>🌱 我的成长</h2>
+        <div class="pet-evolution" id="petDisplay">🥚</div>
+        <div>Lv.<span id="levelDisplay">1</span> 经验: <span id="xpDisplay">0</span>/<span id="xpNeeded">100</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="xpBar" style="width:0%"></div></div>
+        <div>🔥连续: <span id="streakDisplay">0</span>天  📝累计: <span id="totalEssays">0</span>篇</div>
+        <div>🪙金币: <span id="coinDisplay2">0</span> <span style="font-size:14px;">（攒够100可兑换神秘礼物）</span></div>
+        <div>🏅成就: <span id="achievements"></span></div>
+        <div class="flex-row" style="margin-top:10px;">
+          <button onclick="dailyCheckIn()" style="background:#4caf50;">📅 每日打卡</button>
+          <button onclick="preparePublish()" id="publishBtn">📖 出版我的作文书</button>
+        </div>
+        <div class="flex-row" style="margin-top:5px;">
+          <button onclick="resetAllData()" class="warning" style="background:#c95f5f;">⚠️ 重置我的所有数据</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 范文宝库 -->
+  <div class="fanwen-library">
+    <h2 style="text-align:center; margin-top:0;">📖 范文宝库 · 全部题目</h2>
+    <div class="fanwen-tabs" id="fanwenTabs"></div>
+    <div id="fanwenDisplay" style="display:none;" class="fanwen-content">
+      <div><strong>简版：</strong></div>
+      <div id="fanwenSimple" class="fanwen-simple"></div>
+      <div><strong>详版：</strong></div>
+      <div id="fanwenDetailed" class="fanwen-detailed"></div>
+    </div>
+  </div>
+
+  <!-- 留言沟通区 -->
+  <div class="message-board">
+    <div class="message-header">
+      <h2 style="margin:0;">💬 班级留言区</h2>
+      <div class="message-tabs">
+        <span class="message-tab active" onclick="switchMessageTab('all')">全部留言</span>
+        <span class="message-tab" onclick="switchMessageTab('mine')">我的留言</span>
+      </div>
+    </div>
+    
+    <!-- 管理员通知区 -->
+    <div id="announcementBox" class="announcement-box" style="display:none;">
+      <div class="announcement-title">📢 管理员通知</div>
+      <div id="announcementContent" class="announcement-content"></div>
+      <div style="text-align:right; margin-top:5px;">
+        <button onclick="editAnnouncement()" id="editAnnounceBtn" style="display:none; background:#ffaa00;">✏️ 编辑通知</button>
+      </div>
+    </div>
+    
+    <!-- 留言列表 -->
+    <div id="messageList" class="message-list"></div>
+    
+    <!-- 发表留言 -->
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <textarea id="newMessage" placeholder="写下你的留言..." rows="2" style="flex:1; min-width:200px;"></textarea>
+      <button onclick="postMessage()" style="background:#5f8b4b;">📤 发送</button>
+    </div>
+    
+    <!-- 管理员登录面板 -->
+    <div style="margin-top:10px; text-align:right;">
+      <button onclick="toggleAdminLogin()" id="adminLoginBtn" style="background:#b5835a;">👑 管理员登录</button>
+    </div>
+    
+    <!-- 管理员登录框（无默认密码提示） -->
+    <div id="adminLoginPanel" class="admin-input">
+      <input type="password" id="adminPassword" placeholder="管理员密码">
+      <button onclick="adminLogin()">登录</button>
+      <button onclick="toggleAdminLogin()">取消</button>
+    </div>
+    
+    <!-- 管理员面板（登录后显示） -->
+    <div id="adminPanel" class="admin-panel">
+      <h4>👑 管理员面板</h4>
+      <div style="margin-bottom:10px;">
+        <textarea id="announcementInput" rows="3" placeholder="输入通知内容..."></textarea>
+        <button onclick="postAnnouncement()" style="background:#ffaa00;">📢 发布通知</button>
+        <button onclick="clearAnnouncement()" style="background:#c95f5f;">❌ 清除通知</button>
+      </div>
+      <div style="font-size:13px; color:#666;">
+        <p>💡 在留言区点击用户的留言可以标记警告</p>
+        <p>⚠️ 删除留言：点击留言旁的删除按钮</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 出版设置模态框 -->
+<div id="publishModal" class="modal">
+  <div class="modal-content" style="max-width:500px;">
+    <span class="close" onclick="closePublishModal()">&times;</span>
+    <h2>📘 出版你的作文集</h2>
+    <div class="publish-settings">
+      <label>书名：</label>
+      <input type="text" id="bookTitle" placeholder="例如：小勇士的成长日记" value="我的作文集">
+      <label>作者：</label>
+      <input type="text" id="bookAuthor" placeholder="你的名字" value="">
+      <label>出版寄语（选填）：</label>
+      <textarea id="bookMessage" rows="3" placeholder="写一段话送给未来的自己..."></textarea>
+      <button onclick="generateBook()" style="background:#4c6b8a;" id="generateBookBtn">✨ 生成我的书</button>
+    </div>
+  </div>
+</div>
+
+<!-- 书本预览模态框 -->
+<div id="bookModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeBook()">&times;</span>
+    <div id="bookPages"></div>
+    <div style="text-align:center; margin:20px 0;">
+      <button class="print-btn" onclick="window.print()" id="printBtn" disabled style="background:#cccccc;">🖨️ 保存为PDF / 打印 (等级8解锁)</button>
+    </div>
+  </div>
+</div>
+
+<!-- 用户作文模态框 -->
+<div id="userEssaysModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeUserEssays()">&times;</span>
+    <h2 id="userEssaysTitle" style="text-align:center;"></h2>
+    <div id="userEssaysList"></div>
+  </div>
+</div>
+
+<!-- 单篇作文阅读模态框 -->
+<div id="essayReaderModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEssayReader()">&times;</span>
+    <div id="essayReaderContent"></div>
+  </div>
+</div>
+
+<!-- 编辑作文模态框 -->
+<div id="editEssayModal" class="modal">
+  <div class="modal-content" style="max-width:600px;">
+    <span class="close" onclick="closeEditModal()">&times;</span>
+    <h2>✏️ 编辑作文</h2>
+    <div style="margin:15px 0;">
+      <textarea id="editEssayContent" rows="10" style="width:100%;"></textarea>
+    </div>
+    <div class="flex-row" style="justify-content:center;">
+      <button onclick="saveEditedEssay()" style="background:#5f8b4b;">💾 保存修改</button>
+      <button onclick="closeEditModal()" style="background:#b5835a;">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 神秘礼物模态框 -->
+<div id="giftModal" class="modal">
+  <div class="modal-content" style="max-width:400px; text-align:center;">
+    <span class="close" onclick="closeGiftModal()">&times;</span>
+    <h2>🎁 神秘礼物</h2>
+    <div style="font-size:60px;">🐉</div>
+    <p>恭喜你攒够100金币！</p>
+    <p>你获得了<strong>黄金神龙宠物皮肤</strong>！</p>
+    <p>继续写作可以解锁更多神秘礼物哦~</p>
+    <button onclick="closeGiftModal()">太棒了！</button>
+  </div>
+</div>
+
+<script>
+// ================== 所有题目及范文（完整库，共30题）==================
+const TASKS = [
+  "难忘的一天", "我第一次尝试", "我敬佩的人", "一件让我感动的事",
+  "我的老师", "网络的利与弊", "补习是否重要", "阅读的好处",
+  "责任感的重要性", "如果我会飞", "假如我是校长",
+  "我最喜欢的节日", "一次助人的经历", "我的梦想", "环保从身边做起",
+  "一次户外学习", "友谊的力量", "手机与生活", "成功需要坚持",
+  "我的家乡", "如何善用时间", "一次难忘的旅行", "我学会了____",
+  "一次难忘的户外学习", "我最喜欢的传统节日", "如何保护环境",
+  "我的理想职业", "一次助人为乐的经历", "我的学校生活", "假如我是班长"
+];
+
+// 范文库（简版、详版）覆盖所有题目（完整版）
+const SAMPLE_ESSAYS = {
+  "难忘的一天": {
+    simple: "那天是我的生日，正好是星期六。早上一起床，我就看见妈妈在厨房忙碌，爸爸在客厅装饰气球。我特别期待晚上的生日派对。晚上，爸爸妈妈为我准备了一个大蛋糕，上面有我最喜欢的草莓。他们还邀请了我的好朋友小明和小红。我们一起唱生日歌，许愿，然后分享蛋糕。大家玩得很开心，笑声充满了整个房间。最后，我还收到了许多礼物，有图书、玩具，还有一张贺卡。这一天让我感到无比幸福，我会永远记得。",
+    detailed: "那是一个阳光明媚的星期六，正好是我的九岁生日。清晨，第一缕阳光透过窗帘的缝隙洒在我的脸上，我睁开眼睛，发现床头放着一封信，是爸爸妈妈写的祝福语，字里行间充满爱意。我兴奋地跳下床，跑进客厅，眼前的景象让我惊喜不已——墙上挂满了彩色气球，桌上摆着一个大大的草莓奶油蛋糕。傍晚，我的好朋友小明和小红如约而至。我们围坐在桌旁，点上生日蜡烛，烛光映红了每个人的笑脸。在大家的祝福声中，我闭上眼睛，许下了一个美好的愿望。然后我们一起吹灭蜡烛，分享香甜的蛋糕。之后，我们还玩了捉迷藏、猜谜语等游戏，欢笑声此起彼伏。时间过得飞快，转眼间就到了分别的时刻。送走朋友后，我坐在窗前，回味着这一天的点点滴滴。我想，生日不仅是一个人的节日，更是感恩父母、珍惜友谊的日子。这一天虽然平凡，却因爱而变得无比难忘。我会把这份温暖珍藏在心底，带着它走向更美好的未来。"
+  },
+  "我第一次尝试": {
+    simple: "人生中有许多第一次，而我最难忘的是第一次煎鸡蛋。那是一个周末的早晨，爸爸妈妈还在睡觉，我悄悄来到厨房，想给他们一个惊喜。我打开煤气，倒油，打入鸡蛋。油花四溅，我吓得往后退，但想到妈妈平时做饭的样子，我鼓起勇气用铲子翻面。虽然鸡蛋有点焦，但爸爸妈妈起床后还是开心地吃完了，并夸我勇敢。这次尝试让我明白了：只要敢于尝试，就会有收获。从那以后，我越来越喜欢自己动手做事。",
+    detailed: "人生中有许多第一次，而我最难忘的是第一次煎鸡蛋。那是一个周末的早晨，阳光透过窗户洒进厨房，爸爸妈妈还在熟睡。我突发奇想，想给他们做一顿早餐。我轻轻打开冰箱，取出两个鸡蛋，又拿出油和盐。我回忆着妈妈平时做饭的步骤，先打开煤气灶，蓝色的火焰跳跃着。我倒了一点油，等油热了，小心翼翼地把鸡蛋在锅边磕开。可是用力过猛，蛋壳掉进了锅里，我慌忙用筷子夹出来。油花溅到手上，有点疼，但我没有放弃。我用铲子慢慢翻面，鸡蛋渐渐变成了金黄色。虽然最后有点焦，但我还是满怀期待地端到爸妈床前。他们醒来后，看到我做的早餐，非常惊喜，抱着我说：“孩子长大了！”那一刻，我心里美滋滋的。这次尝试不仅让我学会了煎鸡蛋，更让我懂得了勇敢和坚持的意义。从那以后，我越来越喜欢自己动手做事，因为每一次尝试都是一次成长。"
+  },
+  "我敬佩的人": {
+    simple: "我最敬佩的人是妈妈。她是一名小学教师，每天早出晚归，工作很辛苦。回家后还要辅导我做作业，做家务。有一次我发高烧，妈妈整夜没睡，一直用湿毛巾给我降温。第二天早上，她的眼睛布满血丝，却依然坚持去上班。妈妈的爱像春雨一样，默默滋润着我。她教会了我什么是责任和奉献。我一定要好好学习，长大后报答妈妈。",
+    detailed: "在我心目中，最敬佩的人是我的妈妈。她是一名小学教师，每天早出晚归，不仅要给学生们上课，回家还要辅导我做作业、做家务。她的身影总是忙碌的，但脸上永远挂着温柔的笑容。记得有一次，我半夜突然发高烧，体温升到39度。妈妈二话不说，立刻起床给我找药，用湿毛巾敷在我的额头上，一遍遍地给我擦身体。那一夜，她几乎没有合眼，一直守在我身边。第二天早上，她的眼睛布满血丝，却依然坚持去上班。临走前，她还叮嘱我按时吃药。看着妈妈疲惫的背影，我的眼泪忍不住流了下来。妈妈的爱就像春雨，无声地滋润着我；像灯塔，照亮我前行的路。她教会了我什么是责任、什么是奉献。每次我遇到困难想放弃时，都会想起妈妈坚定的眼神。我暗暗发誓，一定要好好学习，长大后成为像妈妈一样优秀的人，让她为我骄傲。"
+  },
+  "一件让我感动的事": {
+    simple: "那是一个下雨天，放学时突然下起了瓢泼大雨。我没带伞，只好在教学楼门口等待。这时，平时不太说话的同桌小明走过来，递给我一把伞，说：“我们一起走吧。”我们俩挤在一把伞下，他悄悄把伞倾向我这边，自己的肩膀都淋湿了。第二天他才告诉我他感冒了。这件事虽然很小，却让我感受到了友情的温暖。",
+    detailed: "那是一个阴沉沉的下午，天空乌云密布，放学时突然下起了瓢泼大雨。我没带伞，只好站在教学楼门口，眼巴巴地看着同学们一个个被家长接走。雨越下越大，地上溅起朵朵水花，我心里又急又冷。就在这时，平时不太爱说话的同桌小明撑着伞走过来，轻声说：“我们一起走吧。”我愣了一下，赶紧钻进他的伞下。我们俩挤在一把小小的伞里，他悄悄地把伞倾向我这边，自己的右肩膀完全暴露在雨中。雨滴顺着他的胳膊流下来，他却毫不在意，还跟我聊起课堂上的趣事。到了我家楼下，我这才发现他的半边身子已经湿透了。我还没来得及说谢谢，他已经转身跑进雨里。第二天，他感冒了，不停地打喷嚏，但看到我时依然笑着。那一刻，我的心被深深触动。原来，真正的友情就藏在这样平凡的举动里。这件事虽然过去很久，但每次想起，我的心里都暖暖的。"
+  },
+  "我的老师": {
+    simple: "我的语文老师姓王，她有一双会说话的眼睛。上课时，只要我们认真听讲，她的眼神就充满鼓励；谁开小差，她就会温柔地提醒。有一次我作文写不好，她放学后留下来，一句一句地教我修改，直到天黑。临走时，她还送给我一本《小学生优秀作文选》。王老师就像一盏明灯，照亮了我前进的路。",
+    detailed: "我的语文老师姓王，她有一双会说话的眼睛。上课时，只要我们认真听讲，她的眼神就充满鼓励和赞许；如果有同学开小差，她就会温柔地看过去，眼神里带着小小的提醒，那个同学立刻坐得端端正正。王老师的课堂总是充满欢声笑语，她能把枯燥的古诗讲得像故事一样有趣。记得有一次，我的作文写得很平淡，王老师放学后特意把我留下来。她坐在我旁边，一句一句地教我修改，告诉我哪里可以加个比喻，哪里可以写写自己的心情。不知不觉，天已经黑了，她一直陪着我，直到我把作文改得满意为止。临走时，她还从抽屉里拿出一本《小学生优秀作文选》送给我，说：“多读多练，你一定能写出更好的文章。”捧着那本书，我的眼眶湿润了。王老师就像一盏明灯，不仅教我们知识，更用她的耐心和爱心照亮了我们前进的路。我想对王老师说一声：谢谢您，您辛苦了！"
+  },
+  "网络的利与弊": {
+    simple: "网络是一把双刃剑。它给我们带来了很多便利：查资料、上网课、和远方的亲人视频。但如果我们沉迷游戏，就会影响学习和健康。我有个表哥因为整天打游戏，视力下降很快，成绩也一落千丈。所以我们要合理安排时间，让网络成为好帮手，而不是坏朋友。",
+    detailed: "网络是一把双刃剑，它既给我们的生活带来了便利，也潜藏着不少危害。先说好处吧：我们可以通过网络快速查找学习资料，遇到难题时上网搜索就能找到答案；疫情期间，我们通过网课继续学习，停课不停学；还可以随时和远方的亲人视频聊天，感觉他们就在身边。但是，网络的弊端也不容忽视。我有个表哥，以前成绩很好，自从迷上了一款网络游戏，每天放学就抱着手机玩，周末更是从早玩到晚。半年后，他的视力急剧下降，戴上了厚厚的眼镜，成绩也一落千丈，从班上前几名滑到了倒数。老师和舅妈都很着急，可他怎么也控制不住自己。这件事让我深刻认识到，网络虽好，但过度沉迷就会变成坏事。所以我们要合理安排上网时间，用它来学习和增长见识，而不是被它控制。只有这样，网络才能真正成为我们的好帮手。"
+  },
+  "补习是否重要": {
+    simple: "关于补习，同学们看法不同。我觉得补习有一定好处，比如可以查漏补缺，不懂的问题能及时问老师。但过多的补习会让人疲惫，失去学习的兴趣。我每周只上两节数学补习班，其余时间用来阅读和运动。重要的是找到适合自己的学习方法，而不是盲目补习。",
+    detailed: "关于补习，同学们的看法各不相同。有人认为补习很重要，能帮助提高成绩；也有人觉得补习太累，不如自己学习。我觉得补习有一定好处，但不能过度。就拿我自己来说，我的数学基础不太好，妈妈给我报了一个数学补习班，每周上两节课。在补习班里，老师会耐心地讲解我没弄懂的知识点，还会出一些针对性的练习题。慢慢地，我的数学成绩提高了，我对数学也有了信心。但是，我也见过一些同学，报了五六个补习班，每天放学后还要赶场，周末也没有休息时间。他们疲惫不堪，上课打瞌睡，反而对学习产生了厌烦。所以我认为，补习应该根据自身需要来选择，适量就好。更重要的是培养自主学习的能力，找到适合自己的学习方法。除了补习，我们还应该多阅读、多运动，全面发展。毕竟，学习不是生活的全部，快乐和健康同样重要。"
+  },
+  "阅读的好处": {
+    simple: "高尔基说：“书籍是人类进步的阶梯。”我喜欢阅读，因为书里有奇妙的世界。读《西游记》，我仿佛跟着孙悟空腾云驾雾；读《十万个为什么》，我明白了许多科学道理。阅读不仅丰富了我的想象力，还提高了我的写作水平。每次写完作文，老师都会夸我用词准确，这都要感谢阅读。",
+    detailed: "高尔基说过：“书籍是人类进步的阶梯。”我深有体会，因为阅读给我带来了太多好处。小时候，我喜欢看童话书，在《安徒生童话》里，我认识了善良的美人鱼、勇敢的丑小鸭，他们教会我爱与勇气。上了小学，我开始读《西游记》，孙悟空的神通广大让我着迷，仿佛我也能腾云驾雾；读《十万个为什么》，我知道了为什么天是蓝的、为什么月亮会发光，科学的世界真是太奇妙了。随着阅读量的增加，我的词汇量越来越丰富，想象力也插上了翅膀。写作文时，好词好句会自然地冒出来，老师经常夸我用词准确、描写生动。我知道，这都是阅读的功劳。现在，我每天都会坚持阅读半小时，不管是文学名著还是科普百科，都能让我收获满满。同学们，让我们一起爱上阅读吧，它会带我们飞向更广阔的天空！"
+  },
+  "责任感的重要性": {
+    simple: "责任感是每个人必备的品质。记得上学期我是班级图书管理员，每天都要整理图书、登记借阅。刚开始觉得很麻烦，但看到同学们能方便地借到书，我心里很有成就感。这件事让我明白：负责任虽然辛苦，但能赢得大家的信任。长大后，我也要做个有责任感的人。",
+    detailed: "责任感是每个人必备的品质，它能让一个人变得更可靠、更值得信赖。上学期，我被选为班级图书管理员，负责整理图书、登记借阅情况。刚开始，我觉得这份工作很简单，可真正做起来才发现并不容易。每天放学后，我要把同学们归还的图书按编号放回书架，还要提醒借书超时的同学。有时候书被乱放，我需要花很长时间整理。渐渐地，我有点厌烦了，心想：为什么别人可以出去玩，我却要在这里整理书？可是，当看到同学们能很快找到想借的书，当听到他们一句真诚的“谢谢”时，我心里就充满了成就感。我明白了，我的付出是有价值的，正是因为我的负责，大家才能享受有序的借阅环境。这件事让我懂得：负责任虽然辛苦，但能赢得大家的信任和尊重。从那以后，我做事更加认真负责。长大后，无论做什么工作，我都要做一个有责任感的人，因为这是一个人最宝贵的品质。"
+  },
+  "如果我会飞": {
+    simple: "如果我会飞，我第一件事就是飞到天空，摸摸软绵绵的白云，和鸟儿一起唱歌。我还要飞到长城上空，看看它是不是像一条巨龙；飞到海边，从高处俯瞰蓝色的海洋。当然，我最想飞到贫困山区，给那里的孩子送去书本和文具，让他们也能快乐学习。",
+    detailed: "如果我会飞，那该多好啊！我首先要飞到蓝天上，摸摸那些软绵绵的白云，尝一口是不是像棉花糖一样甜。我还要和鸟儿一起唱歌，听风在耳边呼呼作响，俯瞰大地上的山川河流。然后，我要飞到长城上空，看看它是不是像书本里说的那样，像一条巨龙蜿蜒在崇山峻岭之间；飞到海边，从高处俯瞰那无边无际的蓝色海洋，看海浪拍打礁石溅起的白色浪花。当然，我最想飞到那些贫困山区，那里的孩子每天要翻山越岭去上学，教室破旧，书本短缺。我要给他们带去崭新的书本、文具和玩具，和他们一起做游戏，给他们讲我在天空看到的故事。我要告诉他们，只要努力，总有一天他们也能飞向更广阔的世界。如果我会飞，我还要飞到世界各地，把和平和快乐的种子撒遍每一个角落。虽然这只是幻想，但我相信，只要我们心中有爱，就能飞得更高更远。"
+  },
+  "假如我是校长": {
+    simple: "假如我是校长，我要让学校变得像游乐园一样有趣。我会在操场上建一个大滑梯，在教学楼里放很多图书。我还要取消考试，让同学们快乐地学习。当然，我会让老师少布置作业，让大家有更多时间玩耍。这样的学校，大家一定都喜欢。",
+    detailed: "假如我是校长，我会把学校变成一个充满欢笑的地方。首先，我要在校园里种满花草树木，让同学们在花香中学习。我会建一个大型图书馆，里面摆满各种有趣的图书，大家可以随时借阅。我还要改造操场，添加滑梯、秋千和攀爬架，让体育课变得像游乐园一样好玩。学习方面，我会减少考试次数，增加实践课，比如带大家去郊外观察自然、去博物馆参观。老师们也不会布置太多作业，而是鼓励我们多阅读、多思考。每个星期五下午，我们还可以举办才艺表演或故事会，让大家展示自己的特长。我相信，在这样的学校里，每个同学都会爱上学习，快乐成长。虽然这只是我的想象，但我会努力让梦想成真。"
+  },
+  "我最喜欢的节日": {
+    simple: "我最喜欢的节日是春节。每到春节，我们全家都会聚在一起吃团圆饭。奶奶会做很多好吃的，有鱼、有肉，还有饺子。吃完饭后，爸爸带我去放烟花，五颜六色的烟花在夜空中绽放，美极了！我还能收到红包，里面装着压岁钱。春节真快乐！",
+    detailed: "在众多传统节日中，我最喜欢的是春节。春节前夕，家家户户都忙着大扫除、贴春联，到处洋溢着喜庆的气氛。除夕夜，我们全家围坐在圆桌旁，享用丰盛的年夜饭。桌上摆满了妈妈拿手的菜肴：红烧鱼寓意年年有余，饺子象征团圆，还有我最爱吃的糖醋排骨。饭后，爸爸带我到楼下放烟花。随着“咻”的一声，烟花冲向夜空，绽放出五彩斑斓的花朵，有的像菊花，有的像流星，把黑夜照得如同白昼。我们捂着耳朵欢呼雀跃。最让我开心的是，长辈们会给我发红包，里面装着压岁钱，据说可以压住邪祟，保佑我平安。大年初一，我穿上新衣服去给亲戚拜年，还能收到更多祝福。春节不仅让我享受美食和欢乐，更让我感受到家庭的温暖和传统文化的魅力。"
+  },
+  "一次助人的经历": {
+    simple: "有一次放学后，我看见一位老奶奶提着重重的菜篮，走得很吃力。我赶紧跑过去说：“奶奶，我来帮您提吧！”奶奶高兴地答应了。我帮她把菜提回家，她夸我是个好孩子。我心里比吃了蜜还甜。原来帮助别人这么快乐！",
+    detailed: "那是一个星期五的下午，我放学后走在回家的路上，看到一位白发苍苍的老奶奶提着一个沉甸甸的菜篮子，步履蹒跚。她每走几步就要停下来歇一歇，额头上渗出汗珠。我毫不犹豫地跑上前去，对她说：“奶奶，我来帮您提吧！”奶奶先是一愣，然后慈祥地笑了，把篮子递给我。篮子真的很重，里面装满了蔬菜和水果。我咬咬牙，双手紧紧握住篮子，一步一步陪奶奶往前走。路上，奶奶和我聊起她的孙子，说他也像我这么大。走了大约十分钟，终于到了奶奶家门口。她感激地摸摸我的头，从篮子里拿出一个苹果塞给我，说：“好孩子，谢谢你！”我推辞不过，接过苹果，心里美滋滋的。那天晚上，我吃着那个苹果，觉得格外香甜。这件事让我明白：帮助别人，快乐自己。以后我还要多做好事。"
+  },
+  "我的梦想": {
+    simple: "我的梦想是当一名老师。因为老师可以教学生知识，让他们变成有用的人。我要像我的语文老师一样，温柔又有耐心。我会给学生们讲有趣的故事，带他们做游戏。为了实现梦想，我现在要好好学习。",
+    detailed: "每个人都有自己的梦想，我的梦想是成为一名优秀的小学老师。这个梦想源于我的语文老师。她总是用温柔的声音给我们讲课，把枯燥的生字变成生动的故事；当我们犯错时，她从不发火，而是耐心地教导我们。她就像一盏明灯，照亮了我们前进的路。我常常想象自己站在讲台上的样子：我会用彩色的粉笔画画，把课文变成小话剧，让每个孩子都爱上学习。下课了，我和他们一起跳绳、踢毽子，成为他们的好朋友。当然，要当一名好老师并不容易，需要丰富的知识和足够的耐心。所以，我现在要努力学习，多读书，还要学会关心他人。我相信，只要坚持不懈，我的梦想一定会实现。将来，我要像我的老师一样，把爱的种子播撒在每个孩子心中。"
+  },
+  "环保从身边做起": {
+    simple: "保护环境很重要，我们可以从身边小事做起。比如，不乱扔垃圾，把废纸、塑料瓶分类放进垃圾桶。洗完手要关紧水龙头，节约用水。出门时尽量走路或骑自行车，少坐汽车。每个人做一点，地球就会变得更美好。",
+    detailed: "地球是我们共同的家园，保护环境人人有责。其实，环保并不难，可以从我们身边的小事做起。在学校，我准备了一个小布袋，用来装废纸和饮料瓶，然后投进分类垃圾桶。我还提醒同学们节约用纸，草稿纸可以双面使用。在家里，我成了“节水小卫士”：刷牙时关掉水龙头，洗菜的水用来浇花。每次出门，只要距离不远，我都拉着爸爸妈妈步行或骑自行车，减少汽车尾气。周末，我还会和小区里的小伙伴一起捡拾草坪上的垃圾。有一次，我们看到一个小朋友随手扔垃圾，我走过去告诉他：“地球妈妈会伤心的，我们把它捡起来好吗？”他不好意思地点点头，和我们一起把垃圾扔进桶里。环保不是一句口号，而是一种习惯。只要我们每个人都行动起来，从点滴做起，天空会更蓝，水会更清，我们的家园会更美丽。"
+  },
+  "一次户外学习": {
+    simple: "上个月，学校组织我们去农场参观。我们看到了绿油油的蔬菜、黄澄澄的稻谷，还有可爱的牛羊。农民伯伯教我们认识各种农作物，还让我们亲手采摘了草莓。这次活动让我学到了很多课本上没有的知识，真开心！",
+    detailed: "上个月，学校组织了一次难忘的户外学习——参观郊外的生态农场。那天天气晴朗，我们坐着大巴车一路欢歌来到农场。一下车，清新的空气扑面而来，放眼望去，是一片片绿色的菜地和金黄色的稻田。农民伯伯热情地接待了我们，带我们参观了蔬菜大棚。我第一次看到挂在藤上的西红柿、藏在土里的花生，还有像小伞一样的蘑菇。伯伯教我们如何辨别成熟的果实，还让我们亲手采摘了草莓。我小心翼翼地摘下红透的草莓，放进篮子里，忍不住尝了一颗，甜到心里。接着，我们又去了畜牧区，看到了憨态可掬的小羊、悠闲吃草的奶牛。伯伯告诉我们牛奶是怎样生产出来的，还让我们试着挤牛奶，虽然手法生疏，但特别有趣。这次户外学习不仅让我亲近了大自然，还学到了许多课本上没有的知识。我明白了食物的来之不易，以后一定要珍惜粮食。"
+  },
+  "友谊的力量": {
+    simple: "我有一个好朋友叫小明。有一次我考试没考好，很难过，他走过来安慰我，还帮我分析错题。在他的鼓励下，我重新振作起来，下次考试进步了很多。友谊就像阳光，温暖我的心。",
+    detailed: "友谊，是人生旅途中最温暖的陪伴。我和小明从一年级就是同桌，我们一起上学、一起玩耍，是无话不谈的好朋友。有一次期中考试，我因为粗心大意考砸了，望着试卷上鲜红的分数，眼泪在眼眶里打转。下课铃响后，同学们都出去玩了，只有我趴在桌上默默流泪。这时，小明走过来，轻轻拍了拍我的肩膀，在我身边坐下。他没有说太多安慰的话，只是静静地陪着我，然后拿出自己的试卷，一道题一道题地帮我分析错误原因。他告诉我：“失败不可怕，放弃才可怕。”接下来的日子里，他每天放学后都和我一起复习，给我讲解难题，还分享他的学习方法。在他的鼓励下，我重拾信心，期末考试成绩名列前茅。那一刻，我深深感受到友谊的力量——它像一束光，照亮我前行的路。感谢小明，让我懂得了什么是真正的朋友。"
+  },
+  "手机与生活": {
+    simple: "手机给我们的生活带来了很多便利。可以用它查资料、听音乐、和远方的亲人视频聊天。但是，玩手机太久会伤眼睛，也会影响学习。所以我们要合理安排时间，不能沉迷手机。",
+    detailed: "随着科技的发展，手机已经成为我们生活中不可或缺的一部分。它给人们带来了极大的便利：遇到不懂的问题，可以随时上网搜索；想听音乐、看视频，手机里应有尽有；还能和远方的亲人视频通话，仿佛他们就在身边。然而，手机也是一把双刃剑。我有个表哥，因为沉迷手机游戏，每天放学就抱着手机玩，周末更是从早玩到晚。半年后，他的视力急剧下降，戴上了厚厚的眼镜，成绩也从班上前几名滑到了倒数。老师和舅妈都很着急，可他怎么也控制不住自己。这件事让我深刻认识到，手机虽好，但过度使用就会变成坏事。所以我们要学会自律，合理安排使用时间，让手机成为学习和生活的好帮手，而不是主人。"
+  },
+  "成功需要坚持": {
+    simple: "学骑自行车的时候，我摔了好多次，膝盖都磕青了。我哭着不想学了，爸爸鼓励我说：“坚持就是胜利。”我咬咬牙继续练习，终于学会了。这件事让我明白，成功需要坚持。",
+    detailed: "小时候，我看别人骑自行车特别羡慕，于是央求爸爸教我。那是一个周末的下午，爸爸扶着车后座，我战战兢兢地跨上车。刚蹬了几下，车子就歪了，“哐当”一声，我连人带车摔倒在地。膝盖擦破了皮，疼得我眼泪直流。我爬起来，揉着膝盖说：“不学了，太难了！”爸爸走过来，扶起车子，温和地说：“别怕，谁学骑车不摔跤呢？坚持就是胜利，再来一次。”我犹豫了一下，看着爸爸鼓励的眼神，重新跨上车。这一次，我努力保持平衡，爸爸在后面小跑着。慢慢地，我似乎找到了一点感觉，骑得越来越稳。突然，我发现爸爸已经松开了手，而我自己稳稳地骑出了十几米！那一刻，我高兴得大喊：“我会骑了！”这件事让我深深懂得：成功不会轻易到来，它需要勇气，更需要坚持。无论以后遇到什么困难，我都会想起这次经历，告诉自己：再坚持一下，就能看到胜利的曙光。"
+  },
+  "我的家乡": {
+    simple: "我的家乡是一个美丽的小村庄。村子后面有座青山，前面有一条清澈的小河。春天，田野里开满金黄的油菜花；夏天，我们可以在小河里游泳、捉鱼。我爱我的家乡。",
+    detailed: "我的家乡坐落在群山环抱之中，是一个宁静而美丽的小村庄。村子后面是连绵起伏的青山，山上种满了果树，春天桃花、李花竞相开放，像一片彩色的云霞。村前有一条清澈见底的小河，河水潺潺，鱼儿在水中自由自在地游来游去。夏天，我们经常卷起裤腿，在河里摸鱼、打水仗，欢声笑语回荡在整个山谷。秋天是家乡最美的季节，稻田里金黄一片，沉甸甸的稻穗弯下了腰，空气中弥漫着丰收的喜悦。最让我难忘的是家乡的人们，他们淳朴善良，邻里之间互帮互助，谁家有困难，大家都会伸出援手。每逢传统节日，全村人聚在一起，包粽子、做年糕，热闹非凡。我爱我的家乡，爱这里的山山水水，更爱这里的父老乡亲。无论将来我走到哪里，家乡永远是我心中最温暖的港湾。"
+  },
+  "如何善用时间": {
+    simple: "时间很宝贵，我们要学会善用时间。每天放学后，我先完成作业，然后阅读半小时，再玩一会儿。周末我会提前做好计划，这样就不会浪费时间。善用时间，能让我们的生活更充实。",
+    detailed: "古人说：“一寸光阴一寸金，寸金难买寸光阴。”时间对每个人都是公平的，关键在于我们如何利用它。善用时间，能让我们的学习更高效，生活更充实。我给自己制定了一个时间表：每天放学回家，先休息十分钟，然后专心完成作业，不做与学习无关的事。作业完成后，我会阅读课外书半小时，开阔眼界。晚饭后，我会帮妈妈做一些力所能及的家务，比如洗碗、扫地。剩余的时间，我才用来玩耍或者看动画片。周末，我会提前列出计划，把学习、运动、娱乐都安排进去。比如周六上午复习功课，下午去图书馆，周日和好朋友一起打篮球。这样，我既能学好，又能玩好，不会感到无聊。当然，计划有时会被打乱，这时我会灵活调整，但始终坚持“重要的事先做”的原则。善用时间，让我养成了好习惯，也让我有更多时间做自己喜欢的事。同学们，让我们一起珍惜时间，做时间的小主人吧！"
+  },
+  "一次难忘的旅行": {
+    simple: "去年暑假，爸爸妈妈带我去海边旅行。我第一次看到大海，蓝蓝的，一望无际。我光着脚在沙滩上奔跑，捡了好多漂亮的贝壳。海浪拍打着礁石，溅起白色的浪花。这次旅行真难忘！",
+    detailed: "去年暑假，爸爸妈妈带我去海边旅行，那是我第一次见到大海，至今记忆犹新。经过几个小时的车程，我们终于抵达目的地。一下车，湿润的海风扑面而来，夹杂着淡淡的咸味。放眼望去，蔚蓝的大海一望无际，水天相接处，海鸥自由翱翔。我迫不及待地脱下鞋子，光着脚踩在细软的沙滩上，沙子暖暖的，痒痒的，舒服极了。我沿着海岸线奔跑，身后留下一串串脚印，很快又被海浪抹平。海滩上有许多美丽的贝壳，我弯腰捡起来，有扇形的、螺旋形的，五颜六色，装满了我的小桶。爸爸带我去礁石区捉小螃蟹，我小心翼翼地翻开石头，一只小螃蟹飞快地钻出来，我敏捷地抓住它，它挥舞着钳子，好像在抗议。傍晚，我们坐在沙滩上看日落，太阳像一个巨大的火球，慢慢沉入海平线，天空被染成橙红色，美得令人窒息。这次旅行不仅让我领略了大海的壮丽，更让我感受到大自然的奇妙。我会永远珍藏这份美好的回忆。"
+  },
+  "我学会了____": {
+    simple: "暑假里，我学会了游泳。刚开始我很害怕，不敢下水。在教练的鼓励下，我慢慢适应了。我学习憋气、蹬腿、划水，呛了好几口水。但我没有放弃，坚持练习，终于学会了。现在我可以像小鱼一样在水里游来游去，真开心！",
+    detailed: "去年暑假，我做了一件一直想做的事——学游泳。第一天来到游泳池，看着深蓝的水，我心里直打鼓，双腿发软。教练看出了我的紧张，微笑着递给我一块浮板，让我先在浅水区适应。我战战兢兢地抓着浮板下水，冰凉的感觉让我打了个激灵。教练先教我们憋气，我深吸一口气，把头埋进水里，一秒、两秒……坚持了十秒就憋不住了，抬起头大口呼吸。接下来是蹬腿练习，我趴在池边，一遍遍重复着收、翻、蹬、夹的动作，腿都酸了。最难的是换气，我总是掌握不好节奏，呛了好几口水，鼻子酸酸的。有好几次我想放弃，但看到旁边比我小的孩子都在坚持，我又鼓起勇气。终于，在一次练习中，我竟然游出了几米！那一刻，我激动得差点在水里跳起来。经过半个月的练习，我彻底学会了游泳，现在可以在水里自由自在地游来游去。这次经历让我明白：无论做什么事，只要勇敢面对，坚持不懈，就一定能成功。"
+  },
+  "一次难忘的户外学习": {
+    simple: "学校组织我们去国家公园进行户外学习。我们在森林里观察各种植物，还看到了顽皮的猴子。老师教我们辨认树木，讲解生态知识。这次活动让我大开眼界，学到了很多课本上没有的东西。",
+    detailed: "上个月，学校组织我们去国家公园进行户外学习，那真是一次难忘的经历。清晨，我们乘坐巴士来到公园入口，清新的空气扑面而来，鸟儿的歌声此起彼伏。在导游的带领下，我们沿着小径走进森林。阳光透过树叶洒下斑驳的光影，地上铺满了落叶。导游指着各种各样的植物，告诉我们它们的名字和特点：叶片巨大的热带植物、长着板根的大树、会捕虫的猪笼草……我们一边听一边记，仿佛走进了一个奇妙的自然课堂。最有趣的是，我们遇到了一群长尾猕猴，它们在树枝间跳来跳去，好奇地打量着我们。导游提醒我们不要喂食，只能远远观察。中午，我们在溪边野餐，溪水清澈见底，还能看到小鱼游动。下午，我们分组进行自然寻宝活动，寻找指定的植物和昆虫。我找到了一片特别的蕨类植物，高兴地拍照留念。这次户外学习不仅让我亲近了大自然，更让我明白了保护环境的重要性。我会永远记住这一天。"
+  },
+  "我最喜欢的传统节日": {
+    simple: "我最喜欢的是中秋节。那天晚上，我们全家坐在院子里赏月。月亮又圆又亮，像一个大玉盘。妈妈摆出月饼和柚子，我们一边吃一边聊天。我还听奶奶讲嫦娥奔月的故事，真有意思！",
+    detailed: "在众多传统节日中，我最喜欢的是中秋节。每年农历八月十五，月亮特别圆特别亮，象征着团圆。那天傍晚，妈妈会在院子里摆上一张小桌，放上月饼、柚子、菱角和茶水。我们全家围坐在一起，一边品尝美食，一边欣赏明月。月亮像一面明亮的镜子，又像一个巨大的玉盘，高高挂在深蓝的夜空中。月光洒在院子里，一切都笼罩在柔和的银辉中。奶奶总是会给我们讲嫦娥奔月的故事：嫦娥为了保护仙药，独自飞到月宫，只有玉兔陪伴。我仰头看着月亮，仿佛真的能看到嫦娥的影子。爸爸会教我背古诗：“床前明月光，疑是地上霜。”虽然我还不太懂诗的意思，但觉得很有韵味。我最爱吃双黄莲蓉月饼，甜甜的，香香的，咬一口，蛋黄油润，回味无穷。中秋节不仅让我享受美食，更让我感受到家庭的温暖和传统文化的魅力。我喜欢这个充满诗意和亲情的节日。"
+  },
+  "如何保护环境": {
+    simple: "保护环境，人人有责。我们可以从身边小事做起：不乱扔垃圾，节约用水用电，少用塑料袋，多植树。如果每个人都这样做，地球就会变得更美丽。",
+    detailed: "地球是我们共同的家园，保护环境刻不容缓。近年来，气候变化、空气污染、垃圾围城等问题日益严重，我们必须行动起来。其实，环保并不难，可以从日常生活的点滴做起。在学校，我坚持双面用纸，把废纸收集起来卖给回收站；看到水龙头滴水，我会主动关紧。在家里，我提醒妈妈用洗菜水浇花，用淘米水洗碗；购物时自带布袋，拒绝塑料袋。周末，我常和同学们去公园捡拾垃圾，宣传环保知识。有一次，我们发现一条小河边堆满了垃圾，便组织大家一起清理，还竖起了“爱护环境”的告示牌。几个月后，小河又恢复了清澈。此外，我还参加了植树活动，亲手种下小树苗，希望它们能长成参天大树。虽然我一个人的力量很小，但“众人拾柴火焰高”，只要每个人都出一份力，我们一定能守护好这颗蓝色星球。让我们从现在做起，从身边做起，让天更蓝、水更清、地球更美！"
+  },
+  "我的理想职业": {
+    simple: "我的理想是当一名医生。因为医生可以治病救人，帮助病人摆脱痛苦。我要好好学习，考上一所好的医科大学，将来穿上白大褂，救死扶伤。",
+    detailed: "每个人心中都有一个理想的职业，而我的理想是成为一名医生。这个梦想源于一次亲身经历。去年，爷爷生病住院，我看到医生们穿着白大褂，在病房里忙碌着。他们仔细询问病情，耐心安慰病人，用精湛的医术让爷爷逐渐康复。那一刻，我觉得医生就像天使一样，给人带来希望。从那以后，我就立志要当一名医生。我知道，当医生非常辛苦，需要掌握大量的医学知识，还要有高度的责任心和爱心。所以，我现在必须努力学习，尤其是生物和化学，为将来打下坚实的基础。我还要多阅读医学相关的书籍，了解人体构造和常见疾病。课余时间，我会参加一些急救培训，学习基本的救护知识。当然，当医生不仅要有知识，还要有良好的沟通能力，学会关心病人。我会努力锻炼自己，让自己变得更有耐心、更细心。我相信，只要我坚持不懈，总有一天能穿上白大褂，实现救死扶伤的梦想。"
+  },
+  "一次助人为乐的经历": {
+    simple: "有一次，我在公交车上看到一位老奶奶站着，我赶紧起身让座。老奶奶笑着夸我懂事，我心里特别高兴。原来帮助别人能让自己也快乐。",
+    detailed: "那是一个星期天的下午，我坐公交车去图书馆。车上人很多，非常拥挤，我好不容易找到一个座位坐下。过了几站，上来一位白发苍苍的老奶奶，她手里提着一个袋子，步履蹒跚。车上已经没有空位，老奶奶只好扶着扶手站着。随着车子晃动，她显得很吃力。我心想：老师经常教导我们要尊老爱幼，现在不正是一个好机会吗？于是，我毫不犹豫地站起来，对老奶奶说：“奶奶，您坐这儿吧！”老奶奶先是一愣，然后脸上露出慈祥的笑容，连声说：“好孩子，谢谢你！”我扶着老奶奶坐下，她拉着我的手问我在哪上学，夸我懂事。周围的乘客也向我投来赞许的目光。那一刻，我心里像吃了蜜一样甜。虽然我站了好几站路，腿有点酸，但看到老奶奶舒服地坐着，我觉得一切都很值得。这件事让我明白：助人为乐，快乐自己。以后遇到需要帮助的人，我还会伸出援手。"
+  },
+  "我的学校生活": {
+    simple: "我的学校生活丰富多彩。每天上午我们上语文、数学等课程，下午有体育和美术课。课间我和同学们一起跳绳、踢毽子。学校还经常举办各种活动，比如运动会、文艺汇演。我爱我的学校！",
+    detailed: "我的学校生活就像一幅五彩斑斓的画卷，每一天都充满乐趣。每天早上，我背着书包走进校园，首先看到的是鲜艳的五星红旗在风中飘扬。上课铃响后，我们端坐在教室里，认真听老师讲课。语文课上，我们朗诵古诗，感受文字的魅力；数学课上，我们破解难题，体验思考的快乐；科学课上，我们做实验，探索自然的奥秘。我最喜欢的是体育课，可以在操场上奔跑、打球，尽情挥洒汗水。课间十分钟是最开心的时刻，我和同学们一起跳绳、踢毽子、玩捉迷藏，欢笑声此起彼伏。学校还经常组织丰富多彩的活动：春季运动会，我参加了接力赛，和同学们一起拼搏；六一儿童节文艺汇演，我们班表演了舞蹈，赢得阵阵掌声；还有读书节、科技节，让我们展示才华、开阔眼界。在学校里，我不仅学到了知识，还收获了友谊和快乐。我爱我的学校，爱这里的老师和同学，我会珍惜每一天的校园时光。"
+  },
+  "假如我是班长": {
+    simple: "假如我是班长，我要做老师的好帮手，同学的好朋友。我会帮助学习有困难的同学，组织大家参加各种活动。我还要带头遵守纪律，让我们的班级变得更棒！",
+    detailed: "假如我是班长，我会尽自己最大的努力，让班级变得更加优秀、更加温暖。首先，我要以身作则，严格要求自己：上课认真听讲，积极回答问题，按时完成作业，遵守校规校纪。只有自己做好了，才能给同学们树立榜样。其次，我要做老师的好帮手：协助老师收发作业，维持课堂纪律，及时向老师反映同学们的建议和需求。当同学遇到困难时，我会主动伸出援手：比如学习上落后的同学，我可以利用课余时间帮他们补习；谁生病了，我会组织同学去看望，送去关心。我还要组织丰富多彩的班级活动：定期举办读书分享会、趣味运动会、才艺展示，让大家在活动中增进友谊、展示才华。当然，作为班长，我还要学会倾听，虚心听取同学们的意见，不断改进工作。我相信，只要大家齐心协力，我们的班级一定会成为一个团结、友爱、积极向上的大家庭。虽然这只是设想，但我会朝这个目标努力，争取成为一名真正的优秀班长。"
+  }
+};
+
+function getSampleEssay(task) {
+  return SAMPLE_ESSAYS[task] || {
+    simple: `关于“${task}”的简版范文：写清楚时间、地点、人物和感受，就是一篇好作文。`,
+    detailed: `“${task}”的详版范文：你可以先描述背景，再写具体经过，最后表达感悟。记得多用形容词和成语，让文章更生动。`
+  };
+}
+
+// 难度标签
+const TASK_DIFFICULTY = {
+  "难忘的一天": "简单", "我第一次尝试": "简单", "我敬佩的人": "中等",
+  "一件让我感动的事": "中等", "我的老师": "简单", "网络的利与弊": "困难",
+  "补习是否重要": "中等", "阅读的好处": "简单", "责任感的重要性": "中等",
+  "如果我会飞": "简单", "假如我是校长": "中等", "我最喜欢的节日": "简单",
+  "一次助人的经历": "中等", "我的梦想": "简单", "环保从身边做起": "中等",
+  "一次户外学习": "简单", "友谊的力量": "中等", "手机与生活": "困难",
+  "成功需要坚持": "中等", "我的家乡": "简单", "如何善用时间": "中等",
+  "一次难忘的旅行": "简单", "我学会了____": "中等", "一次难忘的户外学习": "中等",
+  "我最喜欢的传统节日": "简单", "如何保护环境": "中等", "我的理想职业": "中等",
+  "一次助人为乐的经历": "简单", "我的学校生活": "简单", "假如我是班长": "中等"
+};
+
+// ================== 分类词句库 ==================
+const IDIOMS = {
+  person: ["兴高采烈", "眉开眼笑", "手舞足蹈", "垂头丧气", "得意洋洋", "心花怒放", "怒气冲冲", "目瞪口呆", "愁眉苦脸", "惊慌失措", "心安理得", "神采奕奕", "闷闷不乐", "大惊失色", "喜出望外", "忐忑不安", "心旷神怡", "恍然大悟", "聚精会神", "全神贯注"],
+  scene: ["鸟语花香", "山清水秀", "风和日丽", "旭日东升", "夕阳西下", "湖光山色", "百花齐放", "绿草如茵", "秋高气爽", "白雪皑皑", "电闪雷鸣", "瓢泼大雨", "炊烟袅袅", "波光粼粼", "一碧万顷", "清澈见底", "鱼翔浅底", "莺歌燕舞", "春暖花开", "天高云淡"],
+  action: ["一丝不苟", "精益求精", "锲而不舍", "持之以恒", "全力以赴", "专心致志", "脚踏实地", "勤能补拙", "笨鸟先飞", "闻鸡起舞", "废寝忘食", "手不释卷", "日积月累", "水滴石穿", "温故知新", "开卷有益", "学无止境", "业精于勤", "行成于思", "敏而好学"],
+  emotion: ["心花怒放", "怒气冲冲", "目瞪口呆", "愁眉苦脸", "惊慌失措", "心安理得", "喜出望外", "心旷神怡", "忐忑不安", "大惊失色", "得意洋洋", "垂头丧气", "眉开眼笑", "手舞足蹈", "兴高采烈", "闷闷不乐", "痛哭流涕", "胆战心惊", "怒发冲冠", "欣喜若狂"],
+  study: ["聚精会神", "全神贯注", "手不释卷", "温故知新", "开卷有益", "学无止境", "业精于勤", "敏而好学", "不耻下问", "循序渐进", "触类旁通", "融会贯通", "博闻强识", "才华横溢", "出类拔萃", "名列前茅", "孜孜不倦", "囊萤映雪", "凿壁偷光", "废寝忘食"],
+  other: ["滔滔不绝", "鸦雀无声", "窃窃私语", "震耳欲聋", "哄堂大笑", "异口同声", "四面八方", "五颜六色", "七上八下", "九牛一毛", "十全十美", "成千上万", "独一无二", "一如既往", "一见如故", "一鸣惊人", "一帆风顺", "一石二鸟", "一心一意", "一针见血"]
+};
+
+const METAPHORS = {
+  person: ["她的笑容像春天的阳光", "他的声音像大提琴的共鸣", "弟弟的脸蛋像红苹果", "她的头发像黑色的瀑布", "他的眼睛像星星一样闪亮", "妈妈的手像温暖的港湾", "爸爸的背影像一座山", "老师的话语像春雨滋润心田", "她哭得像个泪人", "他急得像热锅上的蚂蚁"],
+  scene: ["月亮像一个大圆盘", "湖水像一面镜子", "弯弯的月亮像小船", "星星像宝石一样闪烁", "雪花像鹅毛般飘落", "晚霞像一幅绚丽的油画", "云朵像棉花糖一样柔软", "彩虹像一座七彩桥", "荷叶像一把把撑开的小伞", "枫叶像燃烧的火把", "露珠像晶莹的珍珠", "阳光像金色的丝线", "炊烟像一缕轻纱", "薄雾像白色的纱巾", "沙漠像金色的海洋", "草原像绿色的地毯", "瀑布像悬挂的银帘", "小溪像欢快的音符", "海浪像顽皮的孩子", "礁石像坚硬的卫士"],
+  emotion: ["母爱像大海一样宽广", "友谊像一盏灯，照亮黑暗", "希望像种子，在心中发芽", "思念像长长的藤蔓", "父爱像一座山，沉稳可靠", "老师的爱像蜡烛，燃烧自己", "童年像一首欢快的歌", "青春像一首诗，充满激情", "梦想像翅膀，带我们飞翔", "记忆像泛黄的照片"],
+  abstract: ["时间像流水一样一去不复返", "困难像弹簧，你强它就弱", "知识像海洋，无边无际", "生活像一杯茶，需要慢慢品味", "人生像一场旅行，不在乎目的地", "机遇像流星，稍纵即逝", "谎言像雪球，越滚越大", "真理像阳光，穿透黑暗", "习惯像绳索，每日缠绕", "宽容像大海，能容纳百川"],
+  other: ["那座山像巨人一样守护着村庄", "夜晚的城市像繁星点点", "贝壳像散落的珍珠", "萤火虫像提着灯笼的小精灵", "她的眼泪像断了线的珠子", "他的心情像过山车一样起伏"]
+};
+
+const OPENINGS = {
+  person: ["如果问我最敬佩的人是谁，我一定会毫不犹豫地说...", "我的爸爸，是个平凡的人，但他却是我心中的英雄。", "在我的相册里，有一张照片每次看到都会让我会心一笑。", "我的妈妈，有一双巧手，她总能做出最美味的饭菜。", "我的爷爷，是个老顽童，他总爱给我讲他年轻时的故事。", "我的奶奶，有一双温暖的手，她做的棉袄最暖和。", "我的同桌，是一个很有趣的人，他/她总是..."],
+  event: ["每个人都有难忘的事，而我最难忘的是...", "那是一个特别的早晨...", "人生中有许多第一次，而我最难忘的是...", "那天，我像往常一样上学，却发生了一件意想不到的事。", "你还记得吗？那个夏天，我们一起...", "你还记得吗？那条小河，我们曾经...", "你还记得吗？那棵大树，我们曾经在下面..."],
+  scene: ["你见过最美的风景是什么？对我来说，是...", "窗外阳光明媚，我的思绪却飘向了那个雨天...", "清晨，第一缕阳光洒进窗户，我睁开眼睛，新的一天开始了。", "黄昏时分，天边的晚霞像一幅油画，我独自走在回家的路上。", "夜，静悄悄的，只有月光透过窗帘洒在地板上。", "雨，淅淅沥沥地下着，我的思绪也随着雨丝飘远。", "风，轻轻地吹着，带来了花香，也带来了回忆。"],
+  lyric: ["每当想起那件事，我的心里就充满了感动。", "在我的记忆深处，有一件事一直温暖着我...", "岁月如歌，许多记忆已模糊，但有一件事至今仍历历在目。", "在我的成长过程中，发生过许多事，有的如过眼云烟，有的却刻骨铭心。", "有人说，生活是一本书，而我最难忘的那一页是...", "如果时光可以倒流，我最想回到那一天..."],
+  argument: ["有人说，朋友是人生路上的一盏灯，而我幸运地遇见了...", "有人说，家是温暖的港湾，而我的家...", "有人说，成长是一场美丽的疼痛，而我的成长...", "有人说，坚持就是胜利，我深信不疑因为..."],
+  other: ["在我心中，有一个秘密一直未曾对人说起...", "我有一个特别的朋友，它不会说话，却陪我度过了许多时光...", "如果给我一个超能力，我希望是...", "假如我能穿越时空，我最想回到...", "时间过得真快，转眼间，我已经...", "成长，也许就是学会说再见。"]
+};
+
+const ENDINGS = {
+  summary: ["这件事让我明白了一个道理：...", "这虽然是一件小事，却让我受益终身。", "这次经历让我懂得了...", "我终于明白了，原来..."],
+  emotion: ["这一天虽然平凡，却深深印在我心里。", "无论过去多久，我都会记得这份感动。", "每当想起这件事，我的心里就充满温暖。", "感谢那次经历，让我成长为更好的自己。"],
+  future: ["我相信，只要努力，梦想一定会实现。", "带着这份力量，我将继续勇敢地走下去。", "前路漫漫，但我不再害怕。", "明天，又是新的一天。", "让我们一起，向着梦想出发！"],
+  echo: ["这就是我心中的答案。", "这就是我最难忘的一天，你呢？", "这就是我和他的故事，简单却温暖。", "故事未完，待续..."],
+  other: ["愿时光温柔，愿你我都好。", "谢谢你，出现在我的生命里。", "因为有你，我的世界更精彩。", "时光荏苒，唯有真情不变。", "愿你出走半生，归来仍是少年。", "愿我们都能成为更好的自己。"]
+};
+
+// ================== AI续写风格库 ==================
+const AI_STYLE_SENTENCES = {
+  narrative: [
+    "那天放学后，我和好朋友一起走在回家的路上，突然...",
+    "教室里静悄悄的，只听见时钟滴答滴答的声音，我悄悄走到他身边...",
+    "妈妈今天做了一桌子我爱吃的菜，她笑着对我说...",
+    "操场上，我们班的同学正在为运动会努力训练，汗水湿透了衣背...",
+    "记得那一次，我第一次站在讲台上，心砰砰直跳，手心都是汗...",
+    "暑假里，我回到了乡下奶奶家，那里的天空特别蓝，空气特别清新...",
+    "我和同桌约好周末一起去图书馆，结果那天却下起了大雨...",
+    "爸爸平时工作很忙，但那天他却特意请假陪我去公园...",
+    "考试前夜，我复习到很晚，妈妈悄悄给我端来一杯热牛奶...",
+    "毕业典礼上，我们拥抱在一起，眼泪止不住地流下来..."
+  ],
+  philosophy: [
+    "原来，成长就是学会接受不完美。",
+    "有时候，最珍贵的礼物就在我们身边，只是我们未曾发现。",
+    "人生就像一杯茶，不会苦一辈子，但总会苦一阵子。",
+    "幸福不是拥有很多，而是计较很少。",
+    "每一次跌倒，都是为了更稳地站立。",
+    "时间不语，却回答了所有问题。",
+    "真正的强者，不是没有眼泪，而是含着泪奔跑。",
+    "简单的生活，也能过成诗。",
+    "善良，是心灵最美的语言。",
+    "过去的就让它过去，未来才值得期待。"
+  ],
+  childish: [
+    "小星星眨着眼睛，好像在对我说悄悄话。",
+    "我的玩具熊突然活了过来，拉着我一起去冒险。",
+    "风吹过，树叶唱起了快乐的歌。",
+    "泡泡在阳光下变成七彩的，飞向天空。",
+    "小蚂蚁排着队，好像在开运动会。",
+    "月亮婆婆讲故事，星星们围坐一圈。",
+    "雨点儿在屋顶上跳舞，滴答滴答。",
+    "我的橡皮擦是个魔法师，能把错字变没。",
+    "小鸟在枝头开会，叽叽喳喳讨论着。",
+    "云朵一会儿变成马，一会儿变成棉花糖。"
+  ],
+  lyric: [
+    "像你这样的朋友，不需要太多，一个就足够。",
+    "我们一起笑过哭过，那些日子永远记得。",
+    "窗外的蝉鸣，像极了那个夏天。",
+    "后来的我们，都成为了更好的自己。",
+    "感谢你，陪我走过这一段青春。",
+    "那些年，我们一同追过的梦，还记得吗？",
+    "时光的河入海流，终于我们分头走。",
+    "你总说毕业遥遥无期，转眼就各奔东西。",
+    "愿时光温柔，愿你我不老。",
+    "我们的故事，未完待续。"
+  ],
+  descriptive: [
+    "天很蓝，云很白，风很轻。",
+    "教室里很安静，只听得见笔尖划过的沙沙声。",
+    "他脸红了，像个大苹果。",
+    "妈妈笑起来，眼睛弯弯的像月牙。",
+    "雨下得很大，像泼像倒。",
+    "地上湿漉漉的，到处都是小水洼。",
+    "太阳火辣辣的，晒得人直冒汗。",
+    "夜晚，月亮又圆又亮，星星一闪一闪的。",
+    "他的眼睛又大又圆，特别有神。",
+    "她穿着一件花裙子，像一只蝴蝶。"
+  ]
+};
+
+// ================== 其他常量 ==================
+const NEGATIVE_WORDS = ["笨蛋", "垃圾", "愚蠢", "白痴", "废物", "去死", "傻瓜", "恶心"];
+
+// ================== 全局变量 ==================
+let currentUser = localStorage.getItem('username') || '小勇士';
+let classCode = localStorage.getItem('classCode') || 'class101';
+let avatar = localStorage.getItem('avatar') || '🐶';
+let level = 1, xp = 0, streak = 0, maxStreak = 0, maxScore = 0;
+let coins = 0;
+let dailyData = {};
+let essaysData = [];
+let userEssays = [];
+let lastCheckin = '';
+let lastWordCount = 0;
+let currentMode = 'prompt', selectedTopicIndex = 0, userSelectedTopic = false;
+
+// 防重复保存
+let lastSavedHash = '';
+let saveCooldown = false;
+
+// 留言区变量
+const ADMIN_PASSWORD = 'admin123';  // 密码只有管理员知道
+let isAdmin = false;
+let currentMessageTab = 'all';
+let editingEssayIndex = -1;
+
+// ================== 辅助函数 ==================
+function wordCount(text) { return text.replace(/\s/g,'').length; }
+
+// 计算当前等级所需经验（递增）
+function getXpNeededForLevel(level) {
+  return 100 + (level - 1) * 20; // 等级1需要100，2需要120，3需要140... 12需要320
+}
+
+// 增加经验（考虑等级递增）
+function addXP(amt) {
+  xp += amt;
+  let needed = getXpNeededForLevel(level);
+  while (xp >= needed) {
+    xp -= needed;
+    level++;
+    needed = getXpNeededForLevel(level);
+    renderMap();
+    updateLevelLocks();
+  }
+  saveUserData();
+  updateGrowthStats();
+}
+
+// 增加金币
+function addCoins(amt) {
+  coins += amt;
+  updateGrowthStats();
+  checkGiftUnlock();
+}
+
+// 检查神秘礼物
+function checkGiftUnlock() {
+  if (coins >= 100 && !localStorage.getItem('giftUnlocked')) {
+    localStorage.setItem('giftUnlocked', 'true');
+    document.getElementById('giftModal').style.display = 'flex';
+  }
+}
+
+// ================== 初始化 ==================
+function init() {
+  document.getElementById('username').value = currentUser;
+  document.getElementById('classCode').value = classCode;
+  document.getElementById('avatarDisplay').innerText = avatar;
+  loadDataFromStorage();
+  if (essaysData.length === 0) createAIPeers();
+  renderMap();
+  updateTaskDisplay();
+  updateRank();
+  loadEssayWall();
+  updateGrowthStats();
+  lastWordCount = getCurrentWordCount();
+  filterIdiom('person');
+  filterMetaphor('person');
+  filterOpening('person');
+  filterEnding('summary');
+  renderFanwenTabs();
+  updateLevelLocks();
+  loadMessages();
+  loadMyEssaysList();
+}
+init();
+
+function createAIPeers() {
+  let aiEssays = [
+    { user:'小智', task:'难忘的一天', text:'那天学校组织春游，我们去了动物园。我看到了威武的狮子、调皮的金丝猴，还有憨态可掬的大熊猫。最难忘的是孔雀开屏，那五彩缤纷的尾巴像一把大扇子，美极了！', optimized:'春游那天，学校组织我们参观了动物园。我见到了威武的狮子、活泼的金丝猴，还有憨态可掬的大熊猫。最令人难忘的是孔雀开屏，它那五彩缤纷的尾羽宛如一把绚丽的大扇子，美丽极了！' },
+    { user:'小慧', task:'我第一次尝试', text:'我第一次学骑自行车，摔了好多次。爸爸在后面扶着，我摇摇晃晃地骑。突然爸爸松手了，我竟然自己骑了一段路，开心极了！从那以后，我每天放学都练习，现在已经能骑得很稳了。', optimized:'第一次学骑自行车的经历令我记忆犹新。起初，我一次次摔倒，膝盖都磕青了。爸爸一直在身后扶着车座，我战战兢兢地蹬着踏板。忽然，我意识到爸爸已经松开了手，而我自己稳稳地骑出了十几米！此后我每天坚持练习，如今已能自如穿梭。' },
+    { user:'文曲星', task:'我敬佩的人', text:'我敬佩我的爷爷。他是退休教师，每天还坚持读书看报。他总跟我说：“活到老，学到老。”我要向他学习。', optimized:'在我心中，最敬佩的人是我的爷爷。他是一位退休教师，虽年过七旬，却仍保持着每日阅读的习惯。书房里堆满了他的笔记，书页上密密麻麻写满了批注。他常教导我：“学习如逆水行舟，不进则退。”爷爷用行动诠释了终身学习的真谛。' },
+    { user:'作文仙子', task:'阅读的好处', text:'读书让我学到了很多知识。我喜欢看童话故事，也喜欢看科普书。读书让我的作文越写越好。', optimized:'阅读为我打开了一扇通往奇妙世界的大门。在童话里，我与美人鱼对话；在科普书中，我探索宇宙的奥秘。日积月累，我的词汇量丰富了，想象力也插上了翅膀。每当老师夸奖我的作文时，我都在心里感谢那些陪伴我的书籍。' }
+  ];
+  aiEssays.forEach(e => {
+    essaysData.push({
+      user: e.user, task: e.task, text: e.text, corrected: e.text, optimized: e.optimized,
+      comments: ['写得很棒！', '继续加油！'], likes: Math.floor(Math.random()*10)+5, date: new Date().toISOString()
+    });
+  });
+  localStorage.setItem(getAllUsersKey(), JSON.stringify(essaysData));
+}
+
+// ================== 数据存储 ==================
+function getStorageKey() { return `essay_${classCode}_${currentUser}`; }
+function getAllUsersKey() { return `essay_${classCode}_all`; }
+function loadDataFromStorage() {
+  let userData = JSON.parse(localStorage.getItem(getStorageKey())) || { level:1, xp:0, streak:0, maxStreak:0, maxScore:0, coins:0, dailyData:{}, essays:[], lastCheckin:'' };
+  level = userData.level || 1; xp = userData.xp || 0; streak = userData.streak || 0; maxStreak = userData.maxStreak || 0; maxScore = userData.maxScore || 0; coins = userData.coins || 0; dailyData = userData.dailyData || {}; userEssays = userData.essays || []; lastCheckin = userData.lastCheckin || '';
+  essaysData = JSON.parse(localStorage.getItem(getAllUsersKey())) || [];
+}
+function saveUserData() {
+  let userData = { level, xp, streak, maxStreak, maxScore, coins, dailyData, essays: userEssays, lastCheckin };
+  localStorage.setItem(getStorageKey(), JSON.stringify(userData));
+  let all = essaysData.filter(e => e.user !== currentUser);
+  all = all.concat(userEssays.map(e => ({ ...e, user: currentUser })));
+  essaysData = all;
+  localStorage.setItem(getAllUsersKey(), JSON.stringify(all));
+  updateRank(); loadEssayWall(); updateGrowthStats(); updateLevelLocks(); loadMyEssaysList();
+}
+
+function resetAllData() {
+  if (confirm('⚠️ 确定要重置所有数据吗？\n你的等级、金币、所有作文都将被清除，且无法恢复！')) {
+    localStorage.removeItem(getStorageKey());
+    alert('数据已重置，页面即将刷新。');
+    location.reload();
+  }
+}
+
+function setUsername() {
+  currentUser = document.getElementById('username').value.trim() || '小勇士';
+  localStorage.setItem('username', currentUser);
+  loadDataFromStorage();
+  updateTaskDisplay(); updateGrowthStats(); loadMessages(); loadMyEssaysList();
+}
+function changeAvatar() {
+  let avatars = ['🐶','🐱','🐼','🦊','🐸','🐨','🦁','🐧'];
+  let next = (avatars.indexOf(avatar)+1)%avatars.length;
+  avatar = avatars[next];
+  document.getElementById('avatarDisplay').innerText = avatar;
+  localStorage.setItem('avatar', avatar);
+}
+function loadClass() {
+  classCode = document.getElementById('classCode').value.trim() || 'class101';
+  localStorage.setItem('classCode', classCode);
+  loadDataFromStorage();
+  if (essaysData.length===0) createAIPeers();
+  updateRank(); loadEssayWall(); loadMessages(); loadMyEssaysList();
+}
+
+// ================== 游戏地图 ==================
+function renderMap() {
+  let nodes = [
+    { name:'写作森林', levelReq:1, pet:'🥚', reward:'基础写作工具' },
+    { name:'词语山谷', levelReq:3, pet:'🐣', reward:'中级词句' },
+    { name:'故事洞穴', levelReq:5, pet:'🐦', reward:'高级比喻句' },
+    { name:'想象城堡', levelReq:8, pet:'🦅', reward:'出版资格+哲理名言' },
+    { name:'神龙之巅', levelReq:12, pet:'🐉', reward:'神龙宠物+神秘礼物' }
+  ];
+  let html = '';
+  nodes.forEach(node => {
+    let unlocked = level >= node.levelReq;
+    html += `<div class="map-node ${unlocked?'unlocked':'locked'}">
+      <span class="pet-icon">${node.pet}</span>
+      <div>${node.name}</div>
+      <div class="level-req">Lv.${node.levelReq}</div>
+      <div class="reward-hint">🎁 ${node.reward}</div>
+    </div>`;
+  });
+  document.getElementById('gameMap').innerHTML = html;
+}
+
+// ================== 等级解锁功能 ==================
+function updateLevelLocks() {
+  if (level >= 8) {
+    document.getElementById('printBtn').disabled = false;
+    document.getElementById('printBtn').style.background = '#4c6b8a';
+    document.getElementById('printBtn').innerHTML = '🖨️ 保存为PDF / 打印';
+  } else {
+    document.getElementById('printBtn').disabled = true;
+    document.getElementById('printBtn').style.background = '#cccccc';
+    document.getElementById('printBtn').innerHTML = `🖨️ 保存为PDF / 打印 (等级8解锁)`;
+  }
+  // 宠物进化条件：神龙需要等级12且至少5篇作文
+  let pet = '🥚';
+  if (level >= 12 && userEssays.length >= 5) pet = '🐉';
+  else if (level >= 8) pet = '🦅';
+  else if (level >= 5) pet = '🐦';
+  else if (level >= 3) pet = '🐣';
+  document.getElementById('petDisplay').innerText = pet;
+}
+
+// ================== 写作模式 ==================
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('topicSelector').style.display = (mode==='prompt')?'block':'none';
+  document.getElementById('uploadArea').style.display = (mode==='upload')?'block':'none';
+  updateTaskDisplay();
+}
+function updateTaskDisplay() {
+  let taskDiv = document.getElementById('taskDisplay');
+  if (currentMode === 'prompt') {
+    let recIndex = (level-1) % TASKS.length;
+    if (!userSelectedTopic) selectedTopicIndex = recIndex;
+    taskDiv.innerText = TASKS[selectedTopicIndex];
+    renderTopicSelector(recIndex);
+  } else if (currentMode === 'free') {
+    taskDiv.innerText = '自由写作（无题目）';
+  } else {
+    taskDiv.innerText = '请上传作文文件';
+  }
+}
+function renderTopicSelector(recIndex) {
+  let html = `<div class="flex-row">`;
+  html += `<button class="${!userSelectedTopic?'active':''}" onclick="selectRecommend()">⭐系统推荐: ${TASKS[recIndex]}</button>`;
+  let others = [];
+  while (others.length < 6) {
+    let r = Math.floor(Math.random()*TASKS.length);
+    if (r!==recIndex && !others.includes(r)) others.push(r);
+  }
+  others.forEach(idx => {
+    let difficulty = TASK_DIFFICULTY[TASKS[idx]]||'中等';
+    html += `<button onclick="selectOther(${idx})">${TASKS[idx]} (${difficulty})</button>`;
+  });
+  html += `</div>`;
+  document.getElementById('topicSelector').innerHTML = html;
+}
+function selectRecommend() { userSelectedTopic = false; selectedTopicIndex = (level-1)%TASKS.length; updateTaskDisplay(); }
+function selectOther(idx) { userSelectedTopic = true; selectedTopicIndex = idx; updateTaskDisplay(); }
+function loadFile() {
+  let file = document.getElementById('fileInput').files[0];
+  if (file) { let reader = new FileReader(); reader.onload = e => document.getElementById('essayInput').value = e.target.result; reader.readAsText(file); }
+}
+
+// ================== 范文 ==================
+function renderFanwenTabs() {
+  let tabs = document.getElementById('fanwenTabs');
+  let html = '';
+  TASKS.forEach(task => {
+    html += `<span class="fanwen-tab" onclick="showFanwen('${task}')">${task}</span>`;
+  });
+  tabs.innerHTML = html;
+}
+function showFanwen(task) {
+  let samples = getSampleEssay(task);
+  document.getElementById('fanwenSimple').innerText = samples.simple;
+  document.getElementById('fanwenDetailed').innerText = samples.detailed;
+  document.getElementById('fanwenDisplay').style.display = 'block';
+}
+
+// ================== 分类词句切换 ==================
+let currentCategory = 'idiom';
+function switchCategory(cat) {
+  currentCategory = cat;
+  document.querySelectorAll('.category-tab.main').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('idiomCategory').style.display = cat === 'idiom' ? 'block' : 'none';
+  document.getElementById('metaphorCategory').style.display = cat === 'metaphor' ? 'block' : 'none';
+  document.getElementById('openingCategory').style.display = cat === 'opening' ? 'block' : 'none';
+  document.getElementById('endingCategory').style.display = cat === 'ending' ? 'block' : 'none';
+}
+function filterIdiom(type) {
+  let items = IDIOMS[type] || IDIOMS['person'];
+  document.getElementById('idiomContainer').innerHTML = items.map(w => `<span class="word-chip" onclick="insertText('${w}')">${w}</span>`).join('');
+}
+function filterMetaphor(type) {
+  let items = METAPHORS[type] || METAPHORS['person'];
+  document.getElementById('metaphorContainer').innerHTML = items.map(w => `<span class="word-chip" onclick="insertText('${w}')">${w}</span>`).join('');
+}
+function filterOpening(type) {
+  let items = OPENINGS[type] || OPENINGS['person'];
+  document.getElementById('openingContainer').innerHTML = items.map(w => `<span class="word-chip" onclick="insertText('${w}')">${w}</span>`).join('');
+}
+function filterEnding(type) {
+  let items = ENDINGS[type] || ENDINGS['summary'];
+  document.getElementById('endingContainer').innerHTML = items.map(w => `<span class="word-chip" onclick="insertText('${w}')">${w}</span>`).join('');
+}
+
+// ================== 语音输入 ==================
+function voiceInput() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('抱歉，你的浏览器不支持语音识别。请使用Chrome或Edge。');
+    return;
+  }
+  let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'zh-CN';
+  recognition.start();
+  recognition.onresult = e => {
+    document.getElementById('essayInput').value += e.results[0][0].transcript;
+  };
+  recognition.onerror = e => {
+    alert('语音识别出错，请重试。');
+  };
+}
+
+// ================== AI续写 ==================
+function aiSuggest() {
+  let style = document.getElementById('aiStyle').value;
+  let sentences = AI_STYLE_SENTENCES[style] || AI_STYLE_SENTENCES.narrative;
+  let shuffled = [...sentences].sort(()=>0.5-Math.random());
+  let selected = shuffled.slice(0,5);
+  let html = '✨ 试试接着写:<br>';
+  selected.forEach(s => {
+    html += `<span class="word-chip story-chip" onclick="insertSentence('${s.replace(/'/g, "\\'")}')">${s}</span> `;
+  });
+  let div = document.getElementById('aiSuggestions');
+  div.innerHTML = html;
+  div.style.display = 'block';
+}
+function refreshContinuations() { aiSuggest(); }
+function insertSentence(s) {
+  let ta = document.getElementById('essayInput');
+  ta.value += (ta.value.length>0 && !'。？！'.includes(ta.value.slice(-1)) ? '。' : '') + s;
+}
+
+// ================== 作文分析（不显示优化版，只做基础分析）==================
+function findHighlightSentences(text) {
+  let sentences = text.split(/[。！？]/).filter(s => s.trim().length > 5);
+  let highlights = [];
+  sentences.forEach(s => {
+    if (s.includes('像') || s.includes('仿佛') || s.includes('好似')) highlights.push(s);
+    else if (s.includes('微笑') || s.includes('歌唱') || s.includes('舞蹈')) highlights.push(s);
+    else if (s.includes('因为') || s.includes('所以') || s.includes('但是')) highlights.push(s);
+    else if (s.length > 10) highlights.push(s);
+  });
+  if (highlights.length === 0 && sentences.length > 0) { sentences.sort((a,b)=>b.length-a.length); highlights.push(sentences[0]); }
+  return [...new Set(highlights)].slice(0,5);
+}
+
+function analyzeEssay() {
+  let text = document.getElementById('essayInput').value;
+  if (!text.trim()) return alert('请先写内容');
+  let len = wordCount(text);
+  let highlights = findHighlightSentences(text);
+  let highlightHtml = highlights.map(h => `“${h}”`).join('<br>');
+  let score = Math.min(5, Math.floor(len/60) + highlights.length);
+  if (score > maxScore) maxScore = score;
+  let stars = '⭐'.repeat(score);
+  let suggestion = '';
+  if (len < 80) suggestion = '你的作文有点短哦，可以再多写一些细节，比如当时的环境、你的心情，或者人物的对话。';
+  else if (len < 150) suggestion = '写得不错！如果能加入更多生动的描写，比如比喻句或成语，文章会更精彩。';
+  else suggestion = '很棒！你可以尝试在结尾升华一下，写写你从这件事中明白的道理。';
+  if (highlights.length === 0) suggestion += ' 另外，试着用一些比喻或成语，让句子更出彩。';
+  let html = `评分：${stars}<br>📝 字数：${len}<br>🌟 亮点句：<br>${highlightHtml}<br>💡 建议：${suggestion}`;
+  document.getElementById('analysisResult').innerHTML = html;
+  
+  // 优化版区域已锁定，不再生成优化版，直接显示静态提示
+  // document.getElementById('optimizedEssay') 已在HTML中静态显示升级提示
+  
+  addXP(20); addCoins(5);
+  let today = new Date().toISOString().slice(0,10);
+  dailyData[today] = (dailyData[today] || 0) + len;
+  saveUserData();
+}
+
+function getCurrentWordCount() { return wordCount(document.getElementById('essayInput').value); }
+function onEssayInput() {
+  let current = getCurrentWordCount();
+  if (current > lastWordCount) {
+    let diff = current - lastWordCount;
+    let xpGain = Math.floor(diff / 20);
+    if (xpGain > 0) { addXP(xpGain); for (let i=0; i<xpGain; i++) showSurprise(); lastWordCount = current; }
+  } else lastWordCount = current;
+}
+function showSurprise() {
+  let surpriseDiv = document.createElement('div');
+  surpriseDiv.className = 'surprise-pop';
+  let gifts = ['🎁 +5金币', '✨ +10经验', '🪙 幸运金币', '🌟 写得真好'];
+  let gift = gifts[Math.floor(Math.random() * gifts.length)];
+  surpriseDiv.innerText = gift;
+  document.body.appendChild(surpriseDiv);
+  setTimeout(() => surpriseDiv.remove(), 1000);
+  if (gift.includes('金币')) { coins += 5; updateGrowthStats(); checkGiftUnlock(); }
+  else if (gift.includes('经验')) addXP(10);
+}
+
+// ================== 保存作文（只存原文，optimized字段设为原文，确保打印书时显示原文）==================
+function saveEssayWithCorrection() {
+  if (saveCooldown) {
+    alert('请稍等5分钟再保存');
+    return;
+  }
+  let original = document.getElementById('essayInput').value;
+  if (!original.trim()) return alert('作文不能为空');
+  
+  // 检查是否与上次保存内容相同（防止重复保存）
+  let currentHash = original.replace(/\s/g,'');
+  if (lastSavedHash === currentHash) {
+    alert('你已经保存过这篇作文了，无法重复获得奖励');
+    return;
+  }
+  
+  // 防抖：禁用按钮5分钟（300秒）
+  saveCooldown = true;
+  let saveBtn = document.getElementById('saveBtn');
+  saveBtn.disabled = true;
+  saveBtn.innerText = '保存中（5分钟内不可重复）';
+  setTimeout(() => {
+    saveCooldown = false;
+    saveBtn.disabled = false;
+    saveBtn.innerText = '💾 保存作文 (原稿)';
+  }, 300000); // 5分钟
+
+  // 优化功能暂不开放，optimized设为原文
+  let optimized = original;
+  let task = (currentMode === 'prompt') ? TASKS[selectedTopicIndex] : '自由写作';
+  let difficulty = TASK_DIFFICULTY[task] || '中等';
+  let coinReward = difficulty === '简单' ? 10 : (difficulty === '中等' ? 15 : 20);
+  
+  let newEssay = {
+    user: currentUser,
+    text: original,
+    corrected: original,
+    optimized: optimized,  // 暂时等于原文，打印书时也只显示原稿
+    comments: [],
+    likes: 0,
+    date: new Date().toISOString(),
+    task: task
+  };
+  
+  userEssays.push(newEssay);
+  addCoins(coinReward);
+  addXP(30); // 保存额外经验
+  
+  lastSavedHash = currentHash;
+  saveUserData();
+  loadEssayWall();
+  alert(`作文已保存，获得${coinReward}金币！`);
+}
+
+function insertText(text) { let ta = document.getElementById('essayInput'); ta.value += text; ta.focus(); }
+
+function refreshTreasure() {
+  if (currentCategory === 'idiom') {
+    let keys = Object.keys(IDIOMS);
+    let randomKey = keys[Math.floor(Math.random() * keys.length)];
+    filterIdiom(randomKey);
+  } else if (currentCategory === 'metaphor') {
+    let keys = Object.keys(METAPHORS);
+    let randomKey = keys[Math.floor(Math.random() * keys.length)];
+    filterMetaphor(randomKey);
+  } else if (currentCategory === 'opening') {
+    let keys = Object.keys(OPENINGS);
+    let randomKey = keys[Math.floor(Math.random() * keys.length)];
+    filterOpening(randomKey);
+  } else if (currentCategory === 'ending') {
+    let keys = Object.keys(ENDINGS);
+    let randomKey = keys[Math.floor(Math.random() * keys.length)];
+    filterEnding(randomKey);
+  }
+}
+
+// ================== 排行榜 ==================
+function updateRank() {
+  let userStats = {};
+  essaysData.forEach(e => {
+    if (!userStats[e.user]) {
+      userStats[e.user] = { essays: [] };
+    }
+    userStats[e.user].essays.push(e);
+  });
+  let finalStats = {};
+  for (let user in userStats) {
+    let all = userStats[user].essays;
+    let recent = all.sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
+    let totalWords = 0, totalLikes = 0;
+    recent.forEach(e => {
+      totalWords += wordCount(e.text);
+      totalLikes += e.likes;
+    });
+    finalStats[user] = {
+      essays: recent.length,
+      words: totalWords,
+      likes: totalLikes,
+      level: Math.min(10, Math.floor(totalWords / 500) + 1)
+    };
+  }
+  let sorted = Object.entries(finalStats).sort((a,b) => b[1].words - a[1].words);
+  let html = '';
+  sorted.forEach(([user, stat], idx) => {
+    html += `<div class="rank-item ${user === currentUser ? 'me' : ''}" onclick="viewUserEssays('${user}')">${idx+1}. ${user} Lv.${stat.level} 📝${stat.words}字 ❤️${stat.likes}</div>`;
+  });
+  document.getElementById('rankList').innerHTML = html;
+}
+
+// ================== 我的作文库（显示完整日期和题目）==================
+function loadMyEssaysList() {
+  let listDiv = document.getElementById('myEssaysList');
+  if (userEssays.length === 0) {
+    listDiv.innerHTML = '<p style="color:#888; text-align:center;">暂无保存的作文</p>';
+    return;
+  }
+  let sorted = [...userEssays].sort((a,b) => new Date(b.date) - new Date(a.date));
+  let html = '';
+  sorted.forEach((essay, idx) => {
+    let date = new Date(essay.date).toLocaleDateString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit' }).replace(/\//g,'-');
+    let title = essay.task || '自由写作';
+    html += `<div class="my-essay-item">`;
+    html += `<div onclick="loadEssayToEdit(${idx})" style="flex:1; cursor:pointer;">`;
+    html += `<span class="my-essay-title">${title}</span> `;
+    html += `<span class="my-essay-date">${date}</span>`;
+    html += `</div>`;
+    html += `<div class="my-essay-actions">`;
+    html += `<button onclick="deleteMyEssay(${idx})" style="background:#c95f5f; padding:2px 6px;">🗑️</button>`;
+    html += `</div></div>`;
+  });
+  listDiv.innerHTML = html;
+}
+
+function loadEssayToEdit(index) {
+  let essay = userEssays[index];
+  document.getElementById('essayInput').value = essay.text;
+  editingEssayIndex = index;
+  alert('作文已加载到编辑区，修改后点击保存即可覆盖原版本');
+}
+
+function deleteMyEssay(index) {
+  if (!confirm('确定要删除这篇作文吗？')) return;
+  userEssays.splice(index, 1);
+  saveUserData();
+  loadMyEssaysList();
+}
+
+// ================== 作文墙 ==================
+function loadEssayWall() {
+  let wall = document.getElementById('essayWall');
+  if (essaysData.length === 0) { wall.innerHTML = '<p>暂无同学作文</p>'; return; }
+  let recent = [...essaysData].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
+  let html = '';
+  recent.forEach(e => {
+    let globalIndex = essaysData.findIndex(ee => ee.date === e.date && ee.user === e.user);
+    html += `<div class="essay-item" onclick="viewEssay(${globalIndex})">
+      <div><strong>${e.user}</strong> · ${e.task || '自由写作'} · ❤️ ${e.likes}</div>
+      <p>${e.text.substring(0,80)}...</p>
+      <div class="flex-row" onclick="event.stopPropagation();">
+        <button onclick="likeEssay(${globalIndex}); event.stopPropagation();">❤️ 点赞</button>
+        <button onclick="showComments(event, ${globalIndex})">💬 评论 (${e.comments.length})</button>
+      </div>
+      <div id="comments-${globalIndex}" style="display:none;" class="comment-box">
+        ${e.comments.map(c => `<div class="comment">${c}</div>`).join('')}
+        <input id="commentInput-${globalIndex}" placeholder="写评论..." onkeydown="checkComment(event, ${globalIndex})"> <button onclick="addComment(${globalIndex})">发送</button>
+        <small>请友善评论</small>
+      </div>
+    </div>`;
+  });
+  wall.innerHTML = html;
+}
+function likeEssay(index) { essaysData[index].likes++; localStorage.setItem(getAllUsersKey(), JSON.stringify(essaysData)); loadEssayWall(); updateRank(); }
+function showComments(event, index) { event.stopPropagation(); let div = document.getElementById(`comments-${index}`); div.style.display = div.style.display === 'none' ? 'block' : 'none'; }
+function checkComment(event, index) { if (event.key === 'Enter') addComment(index); }
+function addComment(index) {
+  let input = document.getElementById(`commentInput-${index}`); let c = input.value.trim();
+  if (!c) return;
+  let lower = c.toLowerCase(); for (let bad of NEGATIVE_WORDS) { if (lower.includes(bad)) { alert('请友善评论'); return; } }
+  essaysData[index].comments.push(c); localStorage.setItem(getAllUsersKey(), JSON.stringify(essaysData)); input.value = ''; loadEssayWall();
+}
+function viewUserEssays(username) {
+  let list = essaysData.filter(e => e.user === username);
+  document.getElementById('userEssaysTitle').innerText = `${username} 的作文集`;
+  let html = '';
+  list.forEach((e, i) => { let globalIndex = essaysData.findIndex(ee => ee.user===username && ee.text===e.text && ee.date===e.date); html += `<div class="essay-item" onclick="viewEssay(${globalIndex})"><div><strong>${e.task}</strong> · ❤️ ${e.likes}</div><p>${e.text.substring(0,80)}...</p></div>`; });
+  document.getElementById('userEssaysList').innerHTML = html;
+  document.getElementById('userEssaysModal').style.display = 'flex';
+}
+function viewEssay(index) {
+  let e = essaysData[index];
+  document.getElementById('essayReaderContent').innerHTML = `
+    <h2>${e.task} · ${e.user}</h2>
+    <div class="card"><strong>原文：</strong><br>${e.text.replace(/\n/g,'<br>')}</div>
+    ${e.optimized ? `<div class="card"><strong>优化版：</strong><br>${e.optimized.replace(/\n/g,'<br>')}</div>` : ''}
+    <div class="card"><strong>评论：</strong><br>${e.comments.map(c => `<div>💬 ${c}</div>`).join('') || '暂无评论'}</div>
+    <div>❤️ ${e.likes} 点赞</div>
+  `;
+  document.getElementById('essayReaderModal').style.display = 'flex';
+}
+function closeUserEssays() { document.getElementById('userEssaysModal').style.display = 'none'; }
+function closeEssayReader() { document.getElementById('essayReaderModal').style.display = 'none'; }
+
+// ================== 出版书部分 ==================
+function preparePublish() {
+  if (userEssays.length === 0) { alert('还没有保存的作文'); return; }
+  if (level < 8) {
+    alert(`需要达到等级8才能出版作文书！当前等级：${level}，继续加油写作升级吧！`);
+    return;
+  }
+  document.getElementById('bookAuthor').value = currentUser;
+  document.getElementById('publishModal').style.display = 'flex';
+}
+function closePublishModal() { document.getElementById('publishModal').style.display = 'none'; }
+
+function generateBook() {
+  let title = document.getElementById('bookTitle').value || '我的作文集';
+  let author = document.getElementById('bookAuthor').value || currentUser;
+  let message = document.getElementById('bookMessage').value || '记录我的成长与进步';
+  
+  let pages = '';
+  pages += `<div class="book-cover">
+    <h1>${title}</h1>
+    <h3>作者：${author}</h3>
+    <p>${message}</p>
+  </div>`;
+  
+  let sorted = [...userEssays].sort((a,b) => new Date(b.date) - new Date(a.date));
+  sorted.forEach((essay, i) => {
+    let date = new Date(essay.date).toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' });
+    pages += `<div class="book-page">
+      <div class="essay-date">📅 ${date}</div>
+      <h3>作文 ${i+1} · ${essay.task || '自由写作'}</h3>
+      <p><strong>原稿：</strong></p>
+      <div class="original">${essay.text.replace(/\n/g,'<br>')}</div>
+      <!-- 优化版暂时隐藏，只保留原稿 -->
+      <!-- <p><strong>优化版：</strong></p><div class="optimized">${essay.optimized || ''}</div> -->
+      <div class="page-number">—— ${i+1} ——</div>
+    </div>`;
+  });
+  
+  document.getElementById('bookPages').innerHTML = pages;
+  closePublishModal();
+  document.getElementById('bookModal').style.display = 'flex';
+}
+function closeBook() { document.getElementById('bookModal').style.display = 'none'; }
+
+// ================== 留言沟通区 ==================
+function loadMessages() {
+  let messages = JSON.parse(localStorage.getItem(`messages_${classCode}`)) || [];
+  let announcement = localStorage.getItem(`announcement_${classCode}`) || '';
+  
+  if (announcement) {
+    document.getElementById('announcementBox').style.display = 'block';
+    document.getElementById('announcementContent').innerText = announcement;
+  } else {
+    document.getElementById('announcementBox').style.display = 'none';
+  }
+  
+  let filteredMessages = messages;
+  if (currentMessageTab === 'mine') {
+    filteredMessages = messages.filter(m => m.user === currentUser);
+  }
+  
+  filteredMessages.sort((a,b) => new Date(b.time) - new Date(a.time));
+  
+  let html = '';
+  filteredMessages.forEach((msg, idx) => {
+    let originalIndex = messages.findIndex(m => m.time === msg.time && m.user === msg.user);
+    
+    html += `<div class="message-item ${msg.warning ? 'warning' : ''} ${msg.user === '管理员' ? 'admin' : ''}" id="msg-${originalIndex}">`;
+    html += `<div><span class="message-user">${msg.user}</span>`;
+    if (msg.user === '管理员') html += '<span class="admin-badge">管理员</span>';
+    if (msg.warning) html += '<span class="warning-badge">⚠️ 警告</span>';
+    html += `<span class="message-time">${new Date(msg.time).toLocaleString()}</span></div>`;
+    html += `<div class="message-content">${msg.content.replace(/\n/g,'<br>')}</div>`;
+    
+    html += `<div class="message-actions">`;
+    if (isAdmin) {
+      html += `<button onclick="deleteMessage(${originalIndex})" style="background:#c95f5f;">🗑️ 删除</button>`;
+      if (!msg.warning) {
+        html += `<button onclick="warnMessage(${originalIndex})" style="background:#ffaa00;">⚠️ 警告</button>`;
+      }
+    }
+    if (msg.user === currentUser && !isAdmin) {
+      html += `<button onclick="deleteMyMessage(${originalIndex})" style="background:#c95f5f;">🗑️ 删除</button>`;
+    }
+    html += `</div></div>`;
+  });
+  
+  if (filteredMessages.length === 0) {
+    html = '<p style="color:#888; text-align:center;">暂无留言</p>';
+  }
+  document.getElementById('messageList').innerHTML = html;
+}
+
+function postMessage() {
+  let content = document.getElementById('newMessage').value.trim();
+  if (!content) return alert('请输入留言内容');
+  
+  let lower = content.toLowerCase();
+  for (let bad of NEGATIVE_WORDS) {
+    if (lower.includes(bad)) {
+      alert('留言包含不友善词汇，请修改后重试');
+      return;
+    }
+  }
+  
+  let messages = JSON.parse(localStorage.getItem(`messages_${classCode}`)) || [];
+  messages.push({
+    user: currentUser,
+    content: content,
+    time: new Date().toISOString(),
+    warning: false
+  });
+  localStorage.setItem(`messages_${classCode}`, JSON.stringify(messages));
+  
+  document.getElementById('newMessage').value = '';
+  loadMessages();
+}
+
+function deleteMyMessage(index) {
+  if (!confirm('确定要删除这条留言吗？')) return;
+  let messages = JSON.parse(localStorage.getItem(`messages_${classCode}`)) || [];
+  messages.splice(index, 1);
+  localStorage.setItem(`messages_${classCode}`, JSON.stringify(messages));
+  loadMessages();
+}
+
+function toggleAdminLogin() {
+  let panel = document.getElementById('adminLoginPanel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function adminLogin() {
+  let pwd = document.getElementById('adminPassword').value;
+  if (pwd === ADMIN_PASSWORD) {
+    isAdmin = true;
+    document.getElementById('adminLoginPanel').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    document.getElementById('editAnnounceBtn').style.display = 'inline-block';
+    document.getElementById('adminLoginBtn').innerHTML = '👑 管理员已登录';
+    loadMessages();
+    alert('管理员登录成功');
+  } else {
+    alert('密码错误');
+  }
+}
+
+function deleteMessage(index) {
+  if (!isAdmin) return alert('只有管理员可以操作');
+  if (!confirm('确定要删除这条留言吗？')) return;
+  let messages = JSON.parse(localStorage.getItem(`messages_${classCode}`)) || [];
+  messages.splice(index, 1);
+  localStorage.setItem(`messages_${classCode}`, JSON.stringify(messages));
+  loadMessages();
+}
+
+function warnMessage(index) {
+  if (!isAdmin) return alert('只有管理员可以操作');
+  if (!confirm('确定要给这条留言标记警告吗？')) return;
+  let messages = JSON.parse(localStorage.getItem(`messages_${classCode}`)) || [];
+  messages[index].warning = true;
+  localStorage.setItem(`messages_${classCode}`, JSON.stringify(messages));
+  loadMessages();
+}
+
+function postAnnouncement() {
+  if (!isAdmin) return alert('只有管理员可以操作');
+  let content = document.getElementById('announcementInput').value.trim();
+  if (!content) return alert('请输入通知内容');
+  localStorage.setItem(`announcement_${classCode}`, content);
+  document.getElementById('announcementInput').value = '';
+  loadMessages();
+}
+
+function clearAnnouncement() {
+  if (!isAdmin) return alert('只有管理员可以操作');
+  if (!confirm('确定要清除通知吗？')) return;
+  localStorage.removeItem(`announcement_${classCode}`);
+  loadMessages();
+}
+
+function editAnnouncement() {
+  if (!isAdmin) return;
+  let current = localStorage.getItem(`announcement_${classCode}`) || '';
+  document.getElementById('announcementInput').value = current;
+  document.getElementById('adminPanel').style.display = 'block';
+}
+
+function switchMessageTab(tab) {
+  currentMessageTab = tab;
+  document.querySelectorAll('.message-tab').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+  loadMessages();
+}
+
+function closeEditModal() {}
+function saveEditedEssay() {}
+function closeGiftModal() { document.getElementById('giftModal').style.display = 'none'; }
+function updateGrowthStats() {
+  document.getElementById('levelDisplay').innerText = level;
+  document.getElementById('xpDisplay').innerText = xp;
+  let needed = getXpNeededForLevel(level);
+  document.getElementById('xpBar').style.width = (xp/needed*100)+'%';
+  document.getElementById('streakDisplay').innerText = streak;
+  document.getElementById('totalEssays').innerText = userEssays.length;
+  document.getElementById('coinDisplay').innerText = coins;
+  document.getElementById('coinDisplay2').innerText = coins;
+  updateLevelLocks();
+  let achievements = [];
+  if (userEssays.length >= 1) achievements.push('初出茅庐');
+  if (userEssays.length >= 5) achievements.push('小有成就');
+  if (maxStreak >= 7) achievements.push('连续一周');
+  if (maxScore >= 5) achievements.push('满分大师');
+  if (level >= 10) achievements.push('龙骑士');
+  if (coins >= 100) achievements.push('小富翁');
+  document.getElementById('achievements').innerHTML = achievements.map(a => `🏅${a}`).join(' ') || '暂无';
+}
+function dailyCheckIn() {
+  let today = new Date().toISOString().slice(0,10);
+  if (lastCheckin === today) { alert('今天已经打卡过了'); return; }
+  lastCheckin = today; streak += 1;
+  if (streak > maxStreak) maxStreak = streak;
+  addXP(20); addCoins(10);
+  alert('打卡成功！获得20经验 + 10金币！');
+  saveUserData();
+}
+</script>
+</body>
+</html>
